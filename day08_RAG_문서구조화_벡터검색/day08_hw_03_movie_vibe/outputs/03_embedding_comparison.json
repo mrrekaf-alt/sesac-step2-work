@@ -1,0 +1,67 @@
+{
+  "model": "solar-embedding-2",
+  "comparisons": [
+    {
+      "question": "우주를 배경으로 한 영화",
+      "overview_only": [
+        {
+          "title": "클레이페이스",
+          "similarity": 0.5240022526622642
+        },
+        {
+          "title": "은행 털이 가이드",
+          "similarity": 0.5060116870097355
+        },
+        {
+          "title": "유 캔 씨 에브리씽",
+          "similarity": 0.497586986905307
+        }
+      ],
+      "title_genres_overview": [
+        {
+          "title": "유 캔 씨 에브리씽",
+          "similarity": 0.5465426062021068
+        },
+        {
+          "title": "클레이페이스",
+          "similarity": 0.536711953198117
+        },
+        {
+          "title": "스파이더맨: 브랜드 뉴 데이",
+          "similarity": 0.513677900572474
+        }
+      ]
+    },
+    {
+      "question": "가족이 함께 볼 영화",
+      "overview_only": [
+        {
+          "title": "배드 데이",
+          "similarity": 0.5431237284175449
+        },
+        {
+          "title": "와일드우드",
+          "similarity": 0.5339769163688769
+        },
+        {
+          "title": "은행 털이 가이드",
+          "similarity": 0.4861083846853114
+        }
+      ],
+      "title_genres_overview": [
+        {
+          "title": "가방을 든 남자",
+          "similarity": 0.5324976603240501
+        },
+        {
+          "title": "배드 데이",
+          "similarity": 0.5266377406801296
+        },
+        {
+          "title": "와일드우드",
+          "similarity": 0.5137396756556158
+        }
+      ]
+    }
+  ]
+}
