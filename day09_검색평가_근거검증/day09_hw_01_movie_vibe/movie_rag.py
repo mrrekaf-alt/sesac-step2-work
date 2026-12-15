@@ -41,22 +41,26 @@ SYSTEM_PROMPT = f"""[역할]
 
 
 @cache
-def _get_answer_chain():
-    """가까운 상위 폴더의 키를 우선 사용하고 프롬프트와 모델을 재사용합니다."""
+def get_model():
+    """가까운 상위 폴더의 키를 우선 사용하고 답변과 필터용 모델을 공유합니다."""
     for folder in Path(__file__).resolve().parent.parents[:3]:
         key = dotenv_values(folder / ".env").get("UPSTAGE_API_KEY")
         if key:
             os.environ["UPSTAGE_API_KEY"] = key
             break
 
+    return ChatUpstage(
+        model="solar-mini-4-5", base_url="https://api.upstage.ai/v1", temperature=0
+    )
+
+
+@cache
+def _get_answer_chain():
     prompt = ChatPromptTemplate.from_messages([
         ("system", SYSTEM_PROMPT),
         ("human", "[영화 문서]\n{context}\n\n[질문]\n{question}"),
     ])
-    model = ChatUpstage(
-        model="solar-mini-4-5", base_url="https://api.upstage.ai/v1", temperature=0
-    )
-    return prompt | model
+    return prompt | get_model()
 
 
 def answer_with_evidence(question: str, documents: list[Document]) -> str:
