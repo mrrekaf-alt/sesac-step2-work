@@ -5,8 +5,8 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from movie_documents import load_movie_documents
-from movie_rag import NO_ANSWER, answer_with_evidence, rag_answer
-from movie_search import get_vector_store, semantic_search
+from movie_rag import NO_ANSWER, rag_answer
+from movie_search import get_vector_store
 
 OUT = Path(__file__).resolve().parent / "outputs"
 

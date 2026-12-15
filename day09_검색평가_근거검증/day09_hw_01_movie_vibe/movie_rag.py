@@ -1,6 +1,7 @@
 """의미 검색으로 찾은 영화 문서에 근거 번호를 붙여 답변합니다."""
 
 import os
+import re
 from functools import cache
 from pathlib import Path
 
@@ -63,6 +64,18 @@ def _get_answer_chain():
     return prompt | get_model()
 
 
+def valid_citations(answer: str, count: int) -> bool:
+    """확인 불가 문장 또는 문장마다 유효한 근거 번호가 붙은 답인지 확인합니다."""
+    if answer == NO_ANSWER:
+        return True
+    numbers = re.findall(r"\[(\d+)\]", answer)
+    if not numbers or any(not 1 <= int(n) <= count for n in numbers):
+        return False
+    # 평점의 소수점은 문장 경계로 처리하지 않습니다.
+    return all(re.search(r"\[\d+\]$", line.strip()) and not re.search(r"[.!?]\s+(?!\s*\[)", line)
+               for line in answer.splitlines() if line.strip())
+
+
 def answer_with_evidence(question: str, documents: list[Document]) -> str:
     """입력 순서대로 문서에 번호를 붙여 모델의 답변을 반환합니다."""
     if not documents:
@@ -72,8 +85,12 @@ def answer_with_evidence(question: str, documents: list[Document]) -> str:
         f"[{number}]\n{doc.page_content}"
         for number, doc in enumerate(documents, start=1)
     )
-    response = _get_answer_chain().invoke({"question": question, "context": context})
-    return response.content
+    for reminder in ("", "\n\n[형식 재확인] 한 문장만 쓰고 끝에 반드시 해당 영화 번호를 붙이세요. 근거가 없으면 지정 문장만 쓰세요."):
+        response = _get_answer_chain().invoke({"question": question + reminder, "context": context})
+        answer = response.content.strip()
+        if valid_citations(answer, len(documents)):
+            return answer
+    return NO_ANSWER
 
 
 def rag_answer(question: str) -> tuple[str, list[Document]]:

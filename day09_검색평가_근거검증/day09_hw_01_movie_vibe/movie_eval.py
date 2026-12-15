@@ -5,15 +5,21 @@ import math
 import os
 import re
 import sys
+from pathlib import Path
 from statistics import mean
 
 from movie_benchmark import OUT, read, write
 from movie_documents import load_movie_documents
 
 os.environ["DEEPEVAL_TELEMETRY_OPT_OUT"] = "1"
-sys.path.insert(0, str(OUT.parents[1]))
-from eval_tools import METRIC_NAMES, SolarJudge, run_metrics, six_metrics, to_test_case
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from eval_tools import METRIC_NAMES, SolarJudge, six_metrics, to_test_case
 from jev_tools import jev_metrics
+from deepeval import evaluate
+from deepeval.evaluate import AsyncConfig, CacheConfig, DisplayConfig, ErrorConfig
+
+
+limit = asyncio.Semaphore(5)
 
 
 class LimitedJudge(SolarJudge):
@@ -66,7 +72,7 @@ def evaluate_setting(label, mode):
         print(label, mode, "남은 판정", info["missing"], flush=True)
 
     save()
-    for attempt in range(2):
+    for _ in range(2):
         groups = {}
         for r in rows:
             if not r["in_doc"]:
@@ -79,15 +85,23 @@ def evaluate_setting(label, mode):
                 batch = group[start:start+5]
                 cases = [to_test_case(r, re.sub(r"\[\d+\]", "", r["answer"]),
                                       [docs[i] for i in r["retrieved_ids"]]) for r in batch]
-                scores = run_metrics(cases, {n: metrics[n] for n in missing}, max_concurrent=5)
-                for key, name, value, _, reason in scores.itertuples(index=False, name=None):
+                results = evaluate(test_cases=cases, metrics=[metrics[n] for n in missing],
+                                   cache_config=CacheConfig(write_cache=False, use_cache=False),
+                                   async_config=AsyncConfig(max_concurrent=5),
+                                   display_config=DisplayConfig(print_results=False, show_indicator=False),
+                                   error_config=ErrorConfig(ignore_errors=True))
+                scores = [(int(test.name), metric) for test in results.test_results
+                          for metric in test.metrics_data or []]
+                for key, metric in scores:
+                    name = metric.name.split(" [")[0].replace("Contextual", "Context")
+                    value, reason = metric.score, metric.reason
                     valid = value is not None and math.isfinite(value)
                     rows[key-1]["metrics"][name] = dict(
                         score=float(value) if valid else None,
                         reason=(reason or "Jev 확률 점수, 별도 서술 없음") if valid else "판정 실패",
                     )
                 save()
-                if not scores.empty and scores["점수"].isna().all():
+                if not any(m.score is not None for _, m in scores):
                     raise RuntimeError("평가 호출에 실패했습니다. 연결 상태와 사용 한도를 확인하세요.")
 
 
