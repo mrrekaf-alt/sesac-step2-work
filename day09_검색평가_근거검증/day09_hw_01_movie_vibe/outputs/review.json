@@ -1,0 +1,258 @@
+[
+  {
+    "candidate": 1,
+    "type": "줄거리",
+    "title": "프로젝트 헤일메리",
+    "decision": "고침",
+    "golden_id": 1,
+    "reason": "사실 관계와 질문의 핵심 단서를 확인하고 제목 위주로 간결하게 정리"
+  },
+  {
+    "candidate": 2,
+    "type": "줄거리",
+    "title": "와일드우드",
+    "decision": "고침",
+    "golden_id": 2,
+    "reason": "사실 관계와 질문의 핵심 단서를 확인하고 제목 위주로 간결하게 정리"
+  },
+  {
+    "candidate": 3,
+    "type": "줄거리",
+    "title": "클라라와 태양",
+    "decision": "고침",
+    "golden_id": 3,
+    "reason": "사실 관계와 질문의 핵심 단서를 확인하고 제목 위주로 간결하게 정리"
+  },
+  {
+    "candidate": 4,
+    "type": "줄거리",
+    "title": "호프",
+    "decision": "고침",
+    "golden_id": 4,
+    "reason": "사실 관계와 질문의 핵심 단서를 확인하고 제목 위주로 간결하게 정리"
+  },
+  {
+    "candidate": 5,
+    "type": "줄거리",
+    "title": "웨일폴: 고래에 먹힌 남자",
+    "decision": "고침",
+    "golden_id": 5,
+    "reason": "사실 관계와 질문의 핵심 단서를 확인하고 제목 위주로 간결하게 정리"
+  },
+  {
+    "candidate": 6,
+    "type": "줄거리",
+    "title": "오디세이",
+    "decision": "고침",
+    "golden_id": 6,
+    "reason": "사실 관계와 질문의 핵심 단서를 확인하고 제목 위주로 간결하게 정리"
+  },
+  {
+    "candidate": 7,
+    "type": "줄거리",
+    "title": "아더 마미",
+    "decision": "고침",
+    "golden_id": 7,
+    "reason": "사실 관계와 질문의 핵심 단서를 확인하고 제목 위주로 간결하게 정리"
+  },
+  {
+    "candidate": 8,
+    "type": "줄거리",
+    "title": "배드 데이",
+    "decision": "버림",
+    "golden_id": null,
+    "reason": "약속과 하루 사이의 인과관계가 모호함"
+  },
+  {
+    "candidate": 9,
+    "type": "인물",
+    "title": "가방을 든 남자",
+    "decision": "고침",
+    "golden_id": 8,
+    "reason": "한글 인명 질문으로 검수하고 인물과 관련 단서를 남김"
+  },
+  {
+    "candidate": 10,
+    "type": "인물",
+    "title": "양탐정 릴리",
+    "decision": "고침",
+    "golden_id": 9,
+    "reason": "한글 인명 질문으로 검수하고 인물과 관련 단서를 남김"
+  },
+  {
+    "candidate": 11,
+    "type": "인물",
+    "title": "아더 마미",
+    "decision": "고침",
+    "golden_id": 10,
+    "reason": "한글 인명 질문으로 검수하고 인물과 관련 단서를 남김"
+  },
+  {
+    "candidate": 12,
+    "type": "인물",
+    "title": "씬",
+    "decision": "고침",
+    "golden_id": 11,
+    "reason": "한글 인명 질문으로 검수하고 인물과 관련 단서를 남김"
+  },
+  {
+    "candidate": 13,
+    "type": "인물",
+    "title": "브리더",
+    "decision": "고침",
+    "golden_id": 12,
+    "reason": "한글 인명 질문으로 검수하고 인물과 관련 단서를 남김"
+  },
+  {
+    "candidate": 14,
+    "type": "인물",
+    "title": "이성과 감성",
+    "decision": "고침",
+    "golden_id": 13,
+    "reason": "한글 인명 질문으로 검수하고 인물과 관련 단서를 남김"
+  },
+  {
+    "candidate": 15,
+    "type": "인물",
+    "title": "배드 데이",
+    "decision": "고침",
+    "golden_id": 14,
+    "reason": "한글 인명 질문으로 검수하고 인물과 관련 단서를 남김"
+  },
+  {
+    "candidate": 16,
+    "type": "인물",
+    "title": "유 캔 씨 에브리씽",
+    "decision": "버림",
+    "golden_id": null,
+    "reason": "인물 조건보다 줄거리 단서가 지나치게 많음"
+  },
+  {
+    "candidate": 17,
+    "type": "영화 정보",
+    "title": "스파이더맨: 브랜드 뉴 데이",
+    "decision": "남김",
+    "golden_id": 15,
+    "reason": "원문 대조 후 유지"
+  },
+  {
+    "candidate": 18,
+    "type": "영화 정보",
+    "title": "어벤져스: 둠스데이",
+    "decision": "남김",
+    "golden_id": 16,
+    "reason": "원문 대조 후 유지"
+  },
+  {
+    "candidate": 19,
+    "type": "영화 정보",
+    "title": "스트리트 파이터",
+    "decision": "남김",
+    "golden_id": 17,
+    "reason": "원문 대조 후 유지"
+  },
+  {
+    "candidate": 20,
+    "type": "영화 정보",
+    "title": "듄: 파트 3",
+    "decision": "남김",
+    "golden_id": 18,
+    "reason": "원문 대조 후 유지"
+  },
+  {
+    "candidate": 21,
+    "type": "영화 정보",
+    "title": "헝거게임 50번째 추첨의 날",
+    "decision": "남김",
+    "golden_id": 19,
+    "reason": "원문 대조 후 유지"
+  },
+  {
+    "candidate": 22,
+    "type": "영화 정보",
+    "title": "클레이페이스",
+    "decision": "남김",
+    "golden_id": 20,
+    "reason": "원문 대조 후 유지"
+  },
+  {
+    "candidate": 23,
+    "type": "영화 정보",
+    "title": "은행 털이 가이드",
+    "decision": "남김",
+    "golden_id": 21,
+    "reason": "원문 대조 후 유지"
+  },
+  {
+    "candidate": 24,
+    "type": "영화 정보",
+    "title": "타인의 이름으로",
+    "decision": "버림",
+    "golden_id": null,
+    "reason": "생성된 정답에서 제목 일부가 누락됨"
+  },
+  {
+    "candidate": 25,
+    "type": "복합 조건",
+    "title": "호프",
+    "decision": "고침",
+    "golden_id": 22,
+    "reason": "사실 관계와 질문의 핵심 단서를 확인하고 제목 위주로 간결하게 정리"
+  },
+  {
+    "candidate": 26,
+    "type": "복합 조건",
+    "title": "하트 오브 비스트",
+    "decision": "고침",
+    "golden_id": 23,
+    "reason": "사실 관계와 질문의 핵심 단서를 확인하고 제목 위주로 간결하게 정리"
+  },
+  {
+    "candidate": 27,
+    "type": "복합 조건",
+    "title": "옵세션",
+    "decision": "고침",
+    "golden_id": 24,
+    "reason": "사실 관계와 질문의 핵심 단서를 확인하고 제목 위주로 간결하게 정리"
+  },
+  {
+    "candidate": 28,
+    "type": "복합 조건",
+    "title": "오디세이",
+    "decision": "고침",
+    "golden_id": 25,
+    "reason": "사실 관계와 질문의 핵심 단서를 확인하고 제목 위주로 간결하게 정리"
+  },
+  {
+    "candidate": 29,
+    "type": "복합 조건",
+    "title": "씬",
+    "decision": "고침",
+    "golden_id": 26,
+    "reason": "사실 관계와 질문의 핵심 단서를 확인하고 제목 위주로 간결하게 정리"
+  },
+  {
+    "candidate": 30,
+    "type": "복합 조건",
+    "title": "레지던트 이블: 0번째 밤",
+    "decision": "고침",
+    "golden_id": 27,
+    "reason": "사실 관계와 질문의 핵심 단서를 확인하고 제목 위주로 간결하게 정리"
+  },
+  {
+    "candidate": 31,
+    "type": "복합 조건",
+    "title": "고스트 솔저",
+    "decision": "버림",
+    "golden_id": null,
+    "reason": "원문을 길게 옮긴 단서가 많음"
+  },
+  {
+    "candidate": 32,
+    "type": "복합 조건",
+    "title": "핸젤과 그레텔: 핼러윈",
+    "decision": "고침",
+    "golden_id": 28,
+    "reason": "사실 관계와 질문의 핵심 단서를 확인하고 제목 위주로 간결하게 정리"
+  }
+]

@@ -1,0 +1,133 @@
+{
+  "jev": [
+    {
+      "name": "baseline",
+      "metrics": {
+        "Faithfulness": 0.93473,
+        "Answer Relevancy": 0.90033,
+        "Answer Correctness": 0.89429,
+        "Context Precision": 0.85688,
+        "Context Recall": 0.93512,
+        "Context Relevancy": 0.25554
+      },
+      "average": 0.79615,
+      "top1": 25,
+      "top3": 27,
+      "refusal": {
+        "correct": 2,
+        "total": 2
+      }
+    },
+    {
+      "name": "semantic",
+      "metrics": {
+        "Faithfulness": 0.92589,
+        "Answer Relevancy": 0.90164,
+        "Answer Correctness": 0.91214,
+        "Context Precision": 0.9281,
+        "Context Recall": 0.96399,
+        "Context Relevancy": 0.34482
+      },
+      "average": 0.82943,
+      "top1": 28,
+      "top3": 28,
+      "refusal": {
+        "correct": 2,
+        "total": 2
+      }
+    },
+    {
+      "name": "hybrid",
+      "metrics": {
+        "Faithfulness": 0.92369,
+        "Answer Relevancy": 0.90238,
+        "Answer Correctness": 0.91143,
+        "Context Precision": 0.92994,
+        "Context Recall": 0.96402,
+        "Context Relevancy": 0.34211
+      },
+      "average": 0.82893,
+      "top1": 28,
+      "top3": 28,
+      "refusal": {
+        "correct": 2,
+        "total": 2
+      }
+    },
+    {
+      "name": "rerank",
+      "metrics": {
+        "Faithfulness": 0.925,
+        "Answer Relevancy": 0.8997,
+        "Answer Correctness": 0.91179,
+        "Context Precision": 0.92756,
+        "Context Recall": 0.96435,
+        "Context Relevancy": 0.34643
+      },
+      "average": 0.82914,
+      "top1": 28,
+      "top3": 28,
+      "refusal": {
+        "correct": 2,
+        "total": 2
+      }
+    },
+    {
+      "name": "both",
+      "metrics": {
+        "Faithfulness": 0.92708,
+        "Answer Relevancy": 0.9006,
+        "Answer Correctness": 0.91179,
+        "Context Precision": 0.92973,
+        "Context Recall": 0.96426,
+        "Context Relevancy": 0.34345
+      },
+      "average": 0.82949,
+      "top1": 28,
+      "top3": 28,
+      "refusal": {
+        "correct": 2,
+        "total": 2
+      }
+    }
+  ],
+  "judge": [
+    {
+      "name": "baseline",
+      "metrics": {
+        "Faithfulness": 0.86607,
+        "Answer Relevancy": 0.96429,
+        "Answer Correctness": 0.93214,
+        "Context Precision": 0.92857,
+        "Context Recall": 0.96429,
+        "Context Relevancy": 0.26026
+      },
+      "average": 0.81927,
+      "top1": 25,
+      "top3": 27,
+      "refusal": {
+        "correct": 2,
+        "total": 2
+      }
+    },
+    {
+      "name": "both",
+      "metrics": {
+        "Faithfulness": 0.95714,
+        "Answer Relevancy": 0.96429,
+        "Answer Correctness": 0.98214,
+        "Context Precision": 1.0,
+        "Context Recall": 1.0,
+        "Context Relevancy": 0.56059
+      },
+      "average": 0.91069,
+      "top1": 28,
+      "top3": 28,
+      "refusal": {
+        "correct": 2,
+        "total": 2
+      }
+    }
+  ],
+  "selected": "both"
+}

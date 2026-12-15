@@ -1,0 +1,471 @@
+[
+  {
+    "input": "우주에서 깨어난 과학 선생님이 죽어가는 태양으로부터 지구를 구하려는 영화가 뭐야?",
+    "filters": {},
+    "count": 87,
+    "fallback": false,
+    "source_missing": false,
+    "results": [
+      "프로젝트 헤일메리",
+      "클라라와 태양",
+      "디스클로저 데이"
+    ]
+  },
+  {
+    "input": "까마귀 떼에 납치된 남동생을 찾으러 소녀가 금단의 숲으로 가는 영화 제목은?",
+    "filters": {},
+    "count": 87,
+    "fallback": false,
+    "source_missing": false,
+    "results": [
+      "와일드우드",
+      "두 자매의 금단현상",
+      "양탐정 릴리"
+    ]
+  },
+  {
+    "input": "상처를 간직한 소녀 조시가 인공지능 친구와 유대감을 쌓는 영화가 뭐야?",
+    "filters": {},
+    "count": 87,
+    "fallback": false,
+    "source_missing": false,
+    "results": [
+      "클라라와 태양",
+      "토이 스토리 5",
+      "옵세션"
+    ]
+  },
+  {
+    "input": "통신이 두절된 상황에서 노인들뿐인 마을을 지키기 위해 사투를 벌이는 사람들의 이야기를 다룬 2026년 개봉 영화는 무엇인가요?",
+    "filters": {},
+    "count": 87,
+    "fallback": false,
+    "source_missing": false,
+    "results": [
+      "호프",
+      "도그 스타: 마지막 희망",
+      "와일드우드"
+    ]
+  },
+  {
+    "input": "아버지의 유해를 찾던 다이버가 향유고래 뱃속에 갇히는 영화는?",
+    "filters": {},
+    "count": 87,
+    "fallback": false,
+    "source_missing": false,
+    "results": [
+      "웨일폴: 고래에 먹힌 남자",
+      "퓨리어스",
+      "디거"
+    ]
+  },
+  {
+    "input": "트로이 전쟁이 끝나고 아내와 아들에게 돌아가려는 영웅의 여정을 그린 영화는?",
+    "filters": {},
+    "count": 87,
+    "fallback": false,
+    "source_missing": false,
+    "results": [
+      "오디세이",
+      "가능한 사랑",
+      "드러머 보이"
+    ]
+  },
+  {
+    "input": "일에 쫓겨 집을 비우는 엄마와 집안을 돌보는 아빠 사이에서 자란 소녀가 어느 날 자기 방에서 엄마와 똑같이 생긴 존재를 마주한다면, 그 영화의 제목은 무엇일까요?",
+    "filters": {},
+    "count": 87,
+    "fallback": false,
+    "source_missing": false,
+    "results": [
+      "아더 마미",
+      "이성과 감성",
+      "퓨리어스"
+    ]
+  },
+  {
+    "input": "애덤 섕크먼 감독이 산타의 가방을 소재로 만든 영화 제목은?",
+    "filters": {
+      "directors": [
+        "Adam Shankman"
+      ]
+    },
+    "count": 1,
+    "fallback": false,
+    "source_missing": false,
+    "results": [
+      "가방을 든 남자"
+    ]
+  },
+  {
+    "input": "휴 잭맨이 출연한 영화 중 양 떼가 살인 사건을 해결하려는 영화는?",
+    "filters": {
+      "cast": [
+        "휴 잭맨"
+      ]
+    },
+    "count": 1,
+    "fallback": false,
+    "source_missing": false,
+    "results": [
+      "양탐정 릴리"
+    ]
+  },
+  {
+    "input": "롭 새비지 감독이 연출한 2026년 공포 영화는 뭐야?",
+    "filters": {
+      "directors": [
+        "Rob Savage"
+      ],
+      "genres": [
+        "공포"
+      ]
+    },
+    "count": 1,
+    "fallback": false,
+    "source_missing": false,
+    "results": [
+      "아더 마미"
+    ]
+  },
+  {
+    "input": "지투 마다반 감독의 형사 영화 제목이 뭐야?",
+    "filters": {
+      "directors": [
+        "Jithu Madhavan"
+      ]
+    },
+    "count": 1,
+    "fallback": false,
+    "source_missing": false,
+    "results": [
+      "씬"
+    ]
+  },
+  {
+    "input": "다니엘 도헤니가 출연한 목장 배경의 공포 영화는?",
+    "filters": {
+      "cast": [
+        "Daniel Doheny"
+      ],
+      "genres": [
+        "공포"
+      ]
+    },
+    "count": 1,
+    "fallback": false,
+    "source_missing": false,
+    "results": [
+      "브리더"
+    ]
+  },
+  {
+    "input": "조지아 오클리 감독이 두 자매의 사랑을 다룬 영화는?",
+    "filters": {
+      "directors": [
+        "Georgia Oakley"
+      ]
+    },
+    "count": 1,
+    "fallback": false,
+    "source_missing": false,
+    "results": [
+      "이성과 감성"
+    ]
+  },
+  {
+    "input": "제시카 벨킨이 출연한 코미디 영화 중 딸과의 약속이 나오는 건 뭐야?",
+    "filters": {
+      "cast": [
+        "Jessica Belkin"
+      ],
+      "genres": [
+        "코미디"
+      ]
+    },
+    "count": 1,
+    "fallback": false,
+    "source_missing": false,
+    "results": [
+      "배드 데이"
+    ]
+  },
+  {
+    "input": "스파이더맨: 브랜드 뉴 데이의 개봉일과 상영 시간을 알려줘.",
+    "filters": {},
+    "count": 87,
+    "fallback": false,
+    "source_missing": false,
+    "results": [
+      "스파이더맨: 브랜드 뉴 데이",
+      "배드 데이",
+      "유 캔 씨 에브리씽"
+    ]
+  },
+  {
+    "input": "어벤져스: 둠스데이의 개봉일과 상영 시간은 어떻게 되나요?",
+    "filters": {},
+    "count": 87,
+    "fallback": false,
+    "source_missing": false,
+    "results": [
+      "어벤져스: 둠스데이",
+      "미니언즈 & 몬스터즈",
+      "유 캔 씨 에브리씽"
+    ]
+  },
+  {
+    "input": "영화 '스트리트 파이터'의 개봉일과 상영 시간을 알려줘.",
+    "filters": {},
+    "count": 87,
+    "fallback": false,
+    "source_missing": false,
+    "results": [
+      "스트리트 파이터",
+      "미니언즈 & 몬스터즈",
+      "듄: 파트 3"
+    ]
+  },
+  {
+    "input": "영화 듄: 파트 3의 개봉일과 상영 시간은 어떻게 되나요?",
+    "filters": {},
+    "count": 87,
+    "fallback": false,
+    "source_missing": false,
+    "results": [
+      "듄: 파트 3",
+      "미니언즈 & 몬스터즈",
+      "크리스마스에 홀리다"
+    ]
+  },
+  {
+    "input": "헝거게임 50번째 추첨의 날은 언제 개봉했고 상영 시간은 얼마나 되나요?",
+    "filters": {},
+    "count": 87,
+    "fallback": false,
+    "source_missing": false,
+    "results": [
+      "헝거게임 50번째 추첨의 날",
+      "가방을 든 남자",
+      "더 몽구스"
+    ]
+  },
+  {
+    "input": "영화 클레이페이스의 개봉일과 상영 시간은 어떻게 되나요?",
+    "filters": {},
+    "count": 87,
+    "fallback": false,
+    "source_missing": false,
+    "results": [
+      "클레이페이스",
+      "클라라와 태양",
+      "유 캔 씨 에브리씽"
+    ]
+  },
+  {
+    "input": "영화 '은행 털이 가이드'의 개봉일과 상영 시간을 알려줘.",
+    "filters": {},
+    "count": 87,
+    "fallback": false,
+    "source_missing": false,
+    "results": [
+      "은행 털이 가이드",
+      "유 캔 씨 에브리씽",
+      "러너"
+    ]
+  },
+  {
+    "input": "여름에 개봉한 평점 7점 이상 한국 영화 중 호포 출장소가 나오는 SF 영화는?",
+    "filters": {
+      "genres": [
+        "SF"
+      ],
+      "months": [
+        6,
+        7,
+        8
+      ],
+      "language": "ko",
+      "minimum": 7.0
+    },
+    "count": 1,
+    "fallback": false,
+    "source_missing": false,
+    "results": [
+      "호프"
+    ]
+  },
+  {
+    "input": "9월 개봉한 모험 영화 중 은퇴한 군인과 군견이 알래스카로 떠나는 영화는?",
+    "filters": {
+      "genres": [
+        "모험"
+      ],
+      "months": [
+        9
+      ]
+    },
+    "count": 2,
+    "fallback": false,
+    "source_missing": false,
+    "results": [
+      "하트 오브 비스트",
+      "레지던트 이블: 0번째 밤"
+    ]
+  },
+  {
+    "input": "2026년 5월에 개봉한 공포·스릴러 영화로, 골동품 상점에서 산 원 위시 윌로우에 소원을 빌면서 벌어지는 이야기를 다룬 작품의 제목은 무엇인가요?",
+    "filters": {
+      "genres": [
+        "공포",
+        "스릴러"
+      ],
+      "months": [
+        5
+      ]
+    },
+    "count": 1,
+    "fallback": false,
+    "source_missing": false,
+    "results": [
+      "옵세션"
+    ]
+  },
+  {
+    "input": "7월에 개봉한 평점 8점 이상 판타지 영화 중 트로이 전쟁 영웅이 나오는 영화는?",
+    "filters": {
+      "genres": [
+        "판타지"
+      ],
+      "months": [
+        7
+      ],
+      "minimum": 8.0
+    },
+    "count": 2,
+    "fallback": false,
+    "source_missing": false,
+    "results": [
+      "오디세이",
+      "아바타 아앙: 라스트 에어벤더"
+    ]
+  },
+  {
+    "input": "11월에 개봉한 타밀어 스릴러로, 형사가 옛 연쇄 살인 사건을 다시 수사하는 영화는?",
+    "filters": {
+      "genres": [
+        "스릴러"
+      ],
+      "months": [
+        11
+      ],
+      "language": "ta"
+    },
+    "count": 1,
+    "fallback": false,
+    "source_missing": false,
+    "results": [
+      "씬"
+    ]
+  },
+  {
+    "input": "가을 개봉한 영어 공포 영화 중 의료 택배 기사가 병원으로 향하는 작품은?",
+    "filters": {
+      "genres": [
+        "공포"
+      ],
+      "months": [
+        9,
+        10,
+        11
+      ],
+      "language": "en"
+    },
+    "count": 4,
+    "fallback": false,
+    "source_missing": false,
+    "results": [
+      "레지던트 이블: 0번째 밤",
+      "클레이페이스",
+      "아더 마미"
+    ]
+  },
+  {
+    "input": "8월에 개봉한 공포 판타지 중 아이들이 핼러윈 밤에 몰래 외출하는 영화 제목은?",
+    "filters": {
+      "genres": [
+        "공포",
+        "판타지"
+      ],
+      "months": [
+        8
+      ]
+    },
+    "count": 1,
+    "fallback": false,
+    "source_missing": false,
+    "results": [
+      "핸젤과 그레텔: 핼러윈"
+    ]
+  },
+  {
+    "input": "배드 데이의 제작비와 전 세계 흥행 수익은 얼마야?",
+    "filters": {},
+    "count": 87,
+    "fallback": false,
+    "source_missing": false,
+    "results": [
+      "배드 데이",
+      "디거",
+      "브리더"
+    ]
+  },
+  {
+    "input": "오디세이의 촬영 감독은 누구야?",
+    "filters": {},
+    "count": 87,
+    "fallback": false,
+    "source_missing": false,
+    "results": [
+      "오디세이",
+      "유 캔 씨 에브리씽",
+      "옵세션"
+    ]
+  },
+  {
+    "input": "여름에 개봉한 액션 영화를 알려줘.",
+    "filters": {
+      "genres": [
+        "액션"
+      ],
+      "months": [
+        6,
+        7,
+        8
+      ]
+    },
+    "count": 8,
+    "fallback": false,
+    "source_missing": false,
+    "results": [
+      "뮤티니",
+      "호프",
+      "퓨리어스"
+    ]
+  },
+  {
+    "input": "평점 7점 이상인 한국 영화를 찾아줘.",
+    "filters": {
+      "language": "ko",
+      "minimum": 7.0
+    },
+    "count": 3,
+    "fallback": false,
+    "source_missing": false,
+    "results": [
+      "가능한 사랑",
+      "호프",
+      "군체"
+    ]
+  }
+]
