@@ -1,0 +1,107 @@
+{
+  "today": "2026-12-16",
+  "tests": [
+    {
+      "case": "이번 달 공휴일",
+      "tool": "get_special_days",
+      "args": {
+        "year": 2026,
+        "month": 12,
+        "kind": "공휴일"
+      },
+      "result": "2026-12-25 기독탄신일 (공휴일)"
+    },
+    {
+      "case": "내년 2월 공휴일",
+      "tool": "get_special_days",
+      "args": {
+        "year": 2027,
+        "month": 2,
+        "kind": "공휴일"
+      },
+      "result": "2027-02-06 설날 (공휴일)\n2027-02-07 설날 (공휴일)\n2027-02-08 설날 (공휴일)\n2027-02-09 대체공휴일(설날) (공휴일)"
+    },
+    {
+      "case": "공휴일이 없는 달",
+      "tool": "get_special_days",
+      "args": {
+        "year": 2026,
+        "month": 11,
+        "kind": "공휴일"
+      },
+      "result": "2026년 11월에는 공휴일이 없습니다."
+    },
+    {
+      "case": "기념일",
+      "tool": "get_special_days",
+      "args": {
+        "year": 2026,
+        "month": 12,
+        "kind": "기념일"
+      },
+      "result": "2026-12-03 소비자의 날 (기념일, 공휴일 아님)\n2026-12-05 무역의 날 (기념일, 공휴일 아님)\n2026-12-05 자원봉사자의 날 (기념일, 공휴일 아님)\n2026-12-27 원자력 안전 및 진흥의 날 (기념일, 공휴일 아님)"
+    },
+    {
+      "case": "13월",
+      "tool": "get_special_days",
+      "args": {
+        "year": 2026,
+        "month": 13,
+        "kind": "공휴일"
+      },
+      "result": "월은 1월부터 12월까지 입력해 주세요."
+    },
+    {
+      "case": "기독탄신일까지 남은 날",
+      "tool": "days_until",
+      "args": {
+        "target_date": "2026-12-25"
+      },
+      "result": "2026-12-25까지 9일 남았습니다."
+    },
+    {
+      "case": "지난 날짜",
+      "tool": "days_until",
+      "args": {
+        "target_date": "2026-01-01"
+      },
+      "result": "2026-01-01은 이미 지난 날짜입니다."
+    },
+    {
+      "case": "없는 날짜",
+      "tool": "days_until",
+      "args": {
+        "target_date": "2026-02-30"
+      },
+      "result": "올바른 날짜를 YYYY-MM-DD 형식으로 입력해 주세요."
+    },
+    {
+      "case": "오늘",
+      "tool": "days_until",
+      "args": {
+        "target_date": "2026-12-16"
+      },
+      "result": "2026-12-16은 오늘입니다. 0일 남았습니다."
+    },
+    {
+      "case": "키 누락 (모의)",
+      "tool": "get_special_days",
+      "args": {
+        "year": 2026,
+        "month": 12,
+        "kind": "공휴일"
+      },
+      "result": "공공데이터포털 API 키(DATA_GO_KR_KEY)가 설정되지 않았습니다."
+    },
+    {
+      "case": "연결 실패 (모의)",
+      "tool": "get_special_days",
+      "args": {
+        "year": 2026,
+        "month": 12,
+        "kind": "공휴일"
+      },
+      "result": "공휴일 정보 서비스에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요."
+    }
+  ]
+}
