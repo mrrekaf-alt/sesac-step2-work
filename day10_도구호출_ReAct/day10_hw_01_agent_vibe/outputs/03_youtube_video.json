@@ -1,0 +1,30 @@
+{
+  "kind": "youtube#videoListResponse",
+  "etag": "PV7Zfnw2ihrvvcZ9anSbgLiRoLQ",
+  "items": [
+    {
+      "kind": "youtube#video",
+      "etag": "KGFoNtcSWOoHzwrYkr6Da6gQkX8",
+      "id": "dHgfdbyQgHc",
+      "contentDetails": {
+        "duration": "PT15M43S",
+        "dimension": "2d",
+        "definition": "hd",
+        "caption": "false",
+        "licensedContent": true,
+        "contentRating": {},
+        "projection": "rectangular"
+      },
+      "statistics": {
+        "viewCount": "29336",
+        "likeCount": "480",
+        "favoriteCount": "0",
+        "commentCount": "19"
+      }
+    }
+  ],
+  "pageInfo": {
+    "totalResults": 1,
+    "resultsPerPage": 1
+  }
+}

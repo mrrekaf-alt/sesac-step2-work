@@ -1,0 +1,66 @@
+{
+  "offline": [
+    {
+      "case": "영상 검색 (면접 준비)",
+      "result": "[1] 면접 준비, 이대로만 하세요\n채널명: 면접왕 이형\n영상 ID: dHgfdbyQgHc\n영상 주소: https://www.youtube.com/watch?v=dHgfdbyQgHc\n\n[2] 이 5가지 단계로 준비하면 절대 면접 실패 안 합니다.\n채널명: 면접의고수\n영상 ID: AXRLIUFpIM0\n영상 주소: https://www.youtube.com/watch?v=AXRLIUFpIM0\n\n[3] 방법을 바꾸고 전부 합격했습니다. 이거만 바꿔도 탈락 안돼요 (면접 준비 방법 6단계)\n채널명: 취업전략:통념을 파괴하는 합격자의 관점\n영상 ID: DPfQFF6wEq8\n영상 주소: https://www.youtube.com/watch?v=DPfQFF6wEq8"
+    },
+    {
+      "case": "첫 영상 상세 조회",
+      "result": "영상 ID: dHgfdbyQgHc\n조회수: 29,336회\n좋아요: 480개\n영상 길이: 15분 43초"
+    },
+    {
+      "case": "없는 영상 ID 조회",
+      "result": "해당 영상을 찾을 수 없습니다."
+    },
+    {
+      "case": "빈 검색어",
+      "result": "검색어를 입력해 주세요."
+    },
+    {
+      "case": "검색 개수 0개",
+      "result": "검색 개수는 1개부터 5개까지 입력해 주세요."
+    },
+    {
+      "case": "검색 개수 6개",
+      "result": "검색 개수는 1개부터 5개까지 입력해 주세요."
+    },
+    {
+      "case": "검색 결과 없음",
+      "result": "검색 결과가 없습니다."
+    },
+    {
+      "case": "키 누락",
+      "result": "YouTube API 키가 설정되지 않았습니다."
+    },
+    {
+      "case": "할당량 초과",
+      "result": "YouTube API 할당량을 모두 사용했습니다."
+    },
+    {
+      "case": "연결 실패",
+      "result": "유튜브 정보를 가져오지 못했습니다. 연결 상태를 확인해 주세요."
+    },
+    {
+      "case": "좋아요 정보 누락",
+      "result": "영상 ID: dHgfdbyQgHc\n조회수: 29,336회\n좋아요: 확인 불가\n영상 길이: 15분 43초"
+    },
+    {
+      "case": "길이 변환",
+      "result": "PT45S → 45초\nPT15M43S → 15분 43초\nPT1H20M30S → 1시간 20분 30초\nPT2H → 2시간"
+    }
+  ],
+  "live": [
+    {
+      "case": "영상 검색 (신입 면접 자기소개)",
+      "result": "[1] 면접에서 합격하는 1분자기소개, 이 영상 하나로 종결  (5가지 방법 + 예시)\n채널명: 앤드 스튜디오 - AND STUDIO\n영상 ID: DSBJXuDyDOY\n영상 주소: https://www.youtube.com/watch?v=DSBJXuDyDOY\n\n[2] 면접관이 끄덕이는 1분 자기소개, 이렇게만 쓰세요\n채널명: 최합시그널 : 대기업 취업 컨설팅\n영상 ID: lFITyEK0h-U\n영상 주소: https://www.youtube.com/watch?v=lFITyEK0h-U\n\n[3] 아무 경력없는 쌩신입은 뭘 보여줘야 합격하나요?\n채널명: 면접왕 이형\n영상 ID: wSG_sJlvVtA\n영상 주소: https://www.youtube.com/watch?v=wSG_sJlvVtA"
+    },
+    {
+      "case": "첫 영상 상세 조회",
+      "result": "영상 ID: DSBJXuDyDOY\n조회수: 3,426,735회\n좋아요: 68,017개\n영상 길이: 29분 35초"
+    },
+    {
+      "case": "없는 영상 ID 조회",
+      "result": "해당 영상을 찾을 수 없습니다."
+    }
+  ]
+}

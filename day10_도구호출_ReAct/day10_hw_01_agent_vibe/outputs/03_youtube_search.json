@@ -1,0 +1,144 @@
+{
+  "kind": "youtube#searchListResponse",
+  "etag": "habK-5PGJkSy6KWTCqrgt9M_VW0",
+  "nextPageToken": "CAMQAA",
+  "regionCode": "KR",
+  "pageInfo": {
+    "totalResults": 1000000,
+    "resultsPerPage": 3
+  },
+  "items": [
+    {
+      "kind": "youtube#searchResult",
+      "etag": "i3YJ99roL-6ttq1byiy8Pkb9j7Q",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "dHgfdbyQgHc"
+      },
+      "snippet": {
+        "publishedAt": "2026-12-09T13:41:05Z",
+        "channelId": "UCp-C7mtkuOw6q8E1Uc2NVpQ",
+        "title": "면접 준비, 이대로만 하세요",
+        "description": "체인지업 커뮤니티 디스코드 입장하기 (스터디로 면접 연습) https://discord.gg/HewfYXeTxp 🗣️ 면접메이트 알아보기 (혼자 면접 ...",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/dHgfdbyQgHc/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/dHgfdbyQgHc/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/dHgfdbyQgHc/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          },
+          "standard": {
+            "url": "https://i.ytimg.com/vi/dHgfdbyQgHc/sddefault.jpg",
+            "width": 640,
+            "height": 480
+          },
+          "maxres": {
+            "url": "https://i.ytimg.com/vi/dHgfdbyQgHc/maxresdefault.jpg",
+            "width": 1280,
+            "height": 720
+          }
+        },
+        "channelTitle": "면접왕 이형",
+        "liveBroadcastContent": "none",
+        "publishTime": "2026-12-09T13:41:05Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "GcfYAGL4u9_wCfeg-RLOJpZjIws",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "AXRLIUFpIM0"
+      },
+      "snippet": {
+        "publishedAt": "2025-05-13T12:17:41Z",
+        "channelId": "UCdh1qTEpmrmD_BvbNBrIC2A",
+        "title": "이 5가지 단계로 준비하면 절대 면접 실패 안 합니다.",
+        "description": "오늘은 면접준비 순서 5단계를 알려드릴게요! 면접 준비 경험이 없거나, 탈락 경험이 있어서 불안하신 분들은 차근차근 하나씩 완성해 ...",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/AXRLIUFpIM0/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/AXRLIUFpIM0/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/AXRLIUFpIM0/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          },
+          "standard": {
+            "url": "https://i.ytimg.com/vi/AXRLIUFpIM0/sddefault.jpg",
+            "width": 640,
+            "height": 480
+          },
+          "maxres": {
+            "url": "https://i.ytimg.com/vi/AXRLIUFpIM0/maxresdefault.jpg",
+            "width": 1280,
+            "height": 720
+          }
+        },
+        "channelTitle": "면접의고수",
+        "liveBroadcastContent": "none",
+        "publishTime": "2025-05-13T12:17:41Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "fJxkwvk9PwYEMw5imXowi-3qlME",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "DPfQFF6wEq8"
+      },
+      "snippet": {
+        "publishedAt": "2026-04-16T14:17:49Z",
+        "channelId": "UCYNTg1DKqnUkaTnDv2oAbvw",
+        "title": "방법을 바꾸고 전부 합격했습니다. 이거만 바꿔도 탈락 안돼요 (면접 준비 방법 6단계)",
+        "description": "면접준비 #면접합격 #면접팁 4년간 수 없이 면접 준비 상황을 거쳐봤지만, 이 방식이 가장 탁월합니다. 여러질문에 대한 안정성, 짧은 ...",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/DPfQFF6wEq8/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/DPfQFF6wEq8/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/DPfQFF6wEq8/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          },
+          "standard": {
+            "url": "https://i.ytimg.com/vi/DPfQFF6wEq8/sddefault.jpg",
+            "width": 640,
+            "height": 480
+          },
+          "maxres": {
+            "url": "https://i.ytimg.com/vi/DPfQFF6wEq8/maxresdefault.jpg",
+            "width": 1280,
+            "height": 720
+          }
+        },
+        "channelTitle": "취업전략:통념을 파괴하는 합격자의 관점",
+        "liveBroadcastContent": "none",
+        "publishTime": "2026-04-16T14:17:49Z"
+      }
+    }
+  ]
+}
