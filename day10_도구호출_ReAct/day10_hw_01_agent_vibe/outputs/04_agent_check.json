@@ -1,0 +1,56 @@
+{
+  "model": "solar-mini-4-5",
+  "today": "2026-12-16",
+  "messages": [
+    {
+      "type": "HumanMessage",
+      "content": "이번 달 공휴일이 언제고, 그날까지 며칠 남았어?"
+    },
+    {
+      "type": "AIMessage",
+      "content": "",
+      "tool_calls": [
+        {
+          "name": "get_special_days",
+          "args": {
+            "kind": "공휴일",
+            "month": 12,
+            "year": 2026
+          },
+          "id": "call_c9592fe670424061a756b540",
+          "type": "tool_call"
+        }
+      ]
+    },
+    {
+      "type": "ToolMessage",
+      "content": "2026-12-25 기독탄신일 (공휴일)",
+      "name": "get_special_days",
+      "tool_call_id": "call_c9592fe670424061a756b540"
+    },
+    {
+      "type": "AIMessage",
+      "content": "",
+      "tool_calls": [
+        {
+          "name": "days_until",
+          "args": {
+            "target_date": "2026-12-25"
+          },
+          "id": "call_0a39e7b054554a08bd18301f",
+          "type": "tool_call"
+        }
+      ]
+    },
+    {
+      "type": "ToolMessage",
+      "content": "2026-12-25까지 9일 남았습니다.",
+      "name": "days_until",
+      "tool_call_id": "call_0a39e7b054554a08bd18301f"
+    },
+    {
+      "type": "AIMessage",
+      "content": "이번 달(2026년 12월) 공휴일은 한 개입니다.\n\n- 2026-12-25 기독탄신일(공휴일) — 오늘(12월 16일)부터 9일 남았습니다."
+    }
+  ]
+}

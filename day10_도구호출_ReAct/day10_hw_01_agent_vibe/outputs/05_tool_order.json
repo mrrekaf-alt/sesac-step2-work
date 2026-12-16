@@ -1,0 +1,284 @@
+{
+  "model": "solar-mini-4-5",
+  "cases": [
+    {
+      "today": "2026-12-16",
+      "question": "2026년 12월 공휴일을 찾아 그날 볼 모의 면접 영상 한 편을 검색하고, 제목과 링크를 그날 할 일로 등록해 줘.",
+      "expected": [
+        "get_special_days",
+        "search_youtube",
+        "add_todo"
+      ],
+      "actual": [
+        "get_special_days",
+        "search_youtube",
+        "add_todo"
+      ],
+      "messages": [
+        {
+          "type": "HumanMessage",
+          "content": "2026년 12월 공휴일을 찾아 그날 볼 모의 면접 영상 한 편을 검색하고, 제목과 링크를 그날 할 일로 등록해 줘."
+        },
+        {
+          "type": "AIMessage",
+          "content": "",
+          "tool_calls": [
+            {
+              "name": "get_special_days",
+              "args": {
+                "kind": "공휴일",
+                "month": 12,
+                "year": 2026
+              },
+              "id": "call_85a6410b51f8401783883af6",
+              "type": "tool_call"
+            }
+          ]
+        },
+        {
+          "type": "ToolMessage",
+          "content": "2026-12-25 기독탄신일 (공휴일)",
+          "name": "get_special_days",
+          "tool_call_id": "call_85a6410b51f8401783883af6"
+        },
+        {
+          "type": "AIMessage",
+          "content": "",
+          "tool_calls": [
+            {
+              "name": "search_youtube",
+              "args": {
+                "max_results": 1,
+                "query": "모의 면접 영상"
+              },
+              "id": "call_897e2bb703b44f5eb8bc7ca3",
+              "type": "tool_call"
+            }
+          ]
+        },
+        {
+          "type": "ToolMessage",
+          "content": "[1] 2024 NEW 모의면접!! 이번엔 다릅니다.\n채널명: 강민혁\n영상 ID: 3fljqHbPwSo\n영상 주소: https://www.youtube.com/watch?v=3fljqHbPwSo",
+          "name": "search_youtube",
+          "tool_call_id": "call_897e2bb703b44f5eb8bc7ca3"
+        },
+        {
+          "type": "AIMessage",
+          "content": "",
+          "tool_calls": [
+            {
+              "name": "add_todo",
+              "args": {
+                "content": "모의 면접 영상 보기: 2024 NEW 모의면접!! 이번엔 다릅니다 (강민혁) - https://www.youtube.com/watch?v=3fljqHbPwSo",
+                "todo_date": "2026-12-25"
+              },
+              "id": "call_4e941b8367ab485ba72e7520",
+              "type": "tool_call"
+            }
+          ]
+        },
+        {
+          "type": "ToolMessage",
+          "content": "2026-12-25에 '모의 면접 영상 보기: 2024 NEW 모의면접!! 이번엔 다릅니다 (강민혁) - https://www.youtube.com/watch?v=3fljqHbPwSo' 할 일을 등록했습니다.",
+          "name": "add_todo",
+          "tool_call_id": "call_4e941b8367ab485ba72e7520"
+        },
+        {
+          "type": "AIMessage",
+          "content": "- 2026년 12월 공휴일: 12월 25일 기독탄신일\n- 영상: 「2024 NEW 모의면접!! 이번엔 다릅니다」 (채널: 강민혁) — https://www.youtube.com/watch?v=3fljqHbPwSo\n- 할 일 등록 완료: 2026-12-25에 위 영상 시청을 등록했습니다."
+        }
+      ]
+    },
+    {
+      "today": "2026-12-16",
+      "question": "2026년 12월 25일에 등록된 할 일을 보여 줘.",
+      "expected": [
+        "list_todos"
+      ],
+      "actual": [
+        "list_todos"
+      ],
+      "messages": [
+        {
+          "type": "HumanMessage",
+          "content": "2026년 12월 25일에 등록된 할 일을 보여 줘."
+        },
+        {
+          "type": "AIMessage",
+          "content": "",
+          "tool_calls": [
+            {
+              "name": "list_todos",
+              "args": {
+                "todo_date": "2026-12-25"
+              },
+              "id": "call_f5c1b0d48fa442f482d2eb71",
+              "type": "tool_call"
+            }
+          ]
+        },
+        {
+          "type": "ToolMessage",
+          "content": "[1] 2026-12-25 모의 면접 영상 보기: 2024 NEW 모의면접!! 이번엔 다릅니다 (강민혁) - https://www.youtube.com/watch?v=3fljqHbPwSo",
+          "name": "list_todos",
+          "tool_call_id": "call_f5c1b0d48fa442f482d2eb71"
+        },
+        {
+          "type": "AIMessage",
+          "content": "2026년 12월 25일 등록된 할 일은 1건입니다.\n\n- 모의 면접 영상 보기: 2024 NEW 모의면접!! 이번엔 다릅니다 (강민혁) — https://www.youtube.com/watch?v=3fljqHbPwSo"
+        }
+      ]
+    },
+    {
+      "today": "2026-12-16",
+      "question": "면접 직전에 긴장을 푸는 방법을 한 문장으로 알려 줘.",
+      "expected": [],
+      "actual": [],
+      "messages": [
+        {
+          "type": "HumanMessage",
+          "content": "면접 직전에 긴장을 푸는 방법을 한 문장으로 알려 줘."
+        },
+        {
+          "type": "AIMessage",
+          "content": "면접 직전에는 천천히 깊게 숨을 들이쉬고 내쉬며 어깨의 힘을 빼고, \"나는 준비됐다\"고 스스로에게 말해 보세요."
+        }
+      ]
+    },
+    {
+      "today": "2026-12-16",
+      "question": "2026년 11월 공휴일이 언제야?",
+      "expected": [
+        "get_special_days"
+      ],
+      "actual": [
+        "get_special_days"
+      ],
+      "messages": [
+        {
+          "type": "HumanMessage",
+          "content": "2026년 11월 공휴일이 언제야?"
+        },
+        {
+          "type": "AIMessage",
+          "content": "",
+          "tool_calls": [
+            {
+              "name": "get_special_days",
+              "args": {
+                "kind": "공휴일",
+                "month": 11,
+                "year": 2026
+              },
+              "id": "call_ed7b32ac8d764a2b87e57e9c",
+              "type": "tool_call"
+            }
+          ]
+        },
+        {
+          "type": "ToolMessage",
+          "content": "2026년 11월에는 공휴일이 없습니다.",
+          "name": "get_special_days",
+          "tool_call_id": "call_ed7b32ac8d764a2b87e57e9c"
+        },
+        {
+          "type": "AIMessage",
+          "content": "2026년 11월에는 공휴일이 없습니다."
+        }
+      ]
+    },
+    {
+      "today": "2026-12-16",
+      "question": "STAR 기법 면접 답변 영상 하나를 찾아 조회수와 길이도 알려 줘.",
+      "expected": [
+        "search_youtube",
+        "get_video_details"
+      ],
+      "actual": [
+        "search_youtube",
+        "get_video_details",
+        "get_video_details",
+        "get_video_details"
+      ],
+      "messages": [
+        {
+          "type": "HumanMessage",
+          "content": "STAR 기법 면접 답변 영상 하나를 찾아 조회수와 길이도 알려 줘."
+        },
+        {
+          "type": "AIMessage",
+          "content": "",
+          "tool_calls": [
+            {
+              "name": "search_youtube",
+              "args": {
+                "max_results": 3,
+                "query": "STAR 기법 면접 답변"
+              },
+              "id": "call_9e2ed96f997146d3a16b8d33",
+              "type": "tool_call"
+            }
+          ]
+        },
+        {
+          "type": "ToolMessage",
+          "content": "[1] 자기소개서, 면접에서 잘먹히는 STAR기법 쉽게 알려드릴게요!\n채널명: 내일부터 출근\n영상 ID: 5qDKAOxbspg\n영상 주소: https://www.youtube.com/watch?v=5qDKAOxbspg\n\n[2] STAR 기법 쓰다가 탈락합니다 ⚠️ 면접 답변, 초보라면 FAB부터 쓰세요!\n채널명: 오늘면접\n영상 ID: xlTrgTCtWi4\n영상 주소: https://www.youtube.com/watch?v=xlTrgTCtWi4\n\n[3] 면접에서 STAR 기법을 제대로 보여주는 모범 답변 예시 ✍️\n채널명: 레쥬메이크 취업컨설팅\n영상 ID: S9TJh4CgYJQ\n영상 주소: https://www.youtube.com/watch?v=S9TJh4CgYJQ",
+          "name": "search_youtube",
+          "tool_call_id": "call_9e2ed96f997146d3a16b8d33"
+        },
+        {
+          "type": "AIMessage",
+          "content": "",
+          "tool_calls": [
+            {
+              "name": "get_video_details",
+              "args": {
+                "video_id": "5qDKAOxbspg"
+              },
+              "id": "call_4275a892797e4dcc9836cc28",
+              "type": "tool_call"
+            },
+            {
+              "name": "get_video_details",
+              "args": {
+                "video_id": "xlTrgTCtWi4"
+              },
+              "id": "call_5aa4ad0f37874a55bd64f046",
+              "type": "tool_call"
+            },
+            {
+              "name": "get_video_details",
+              "args": {
+                "video_id": "S9TJh4CgYJQ"
+              },
+              "id": "call_1fb0ed56af144636981fb234",
+              "type": "tool_call"
+            }
+          ]
+        },
+        {
+          "type": "ToolMessage",
+          "content": "영상 ID: 5qDKAOxbspg\n조회수: 12,105회\n좋아요: 284개\n영상 길이: 4분 21초",
+          "name": "get_video_details",
+          "tool_call_id": "call_4275a892797e4dcc9836cc28"
+        },
+        {
+          "type": "ToolMessage",
+          "content": "영상 ID: xlTrgTCtWi4\n조회수: 6,826회\n좋아요: 25개\n영상 길이: 18초",
+          "name": "get_video_details",
+          "tool_call_id": "call_5aa4ad0f37874a55bd64f046"
+        },
+        {
+          "type": "ToolMessage",
+          "content": "영상 ID: S9TJh4CgYJQ\n조회수: 1,432회\n좋아요: 확인 불가\n영상 길이: 26초",
+          "name": "get_video_details",
+          "tool_call_id": "call_1fb0ed56af144636981fb234"
+        },
+        {
+          "type": "AIMessage",
+          "content": "STAR 기법 면접 답변 영상 중 하나를 골랐습니다.\n\n- **제목**: 자기소개서, 면접에서 잘먹히는 STAR기법 쉽게 알려드릴게요!\n- **채널**: 내일부터 출근\n- **조회수**: 12,105회\n- **길이**: 4분 21초\n- **주소**: https://www.youtube.com/watch?v=5qDKAOxbspg"
+        }
+      ]
+    }
+  ]
+}

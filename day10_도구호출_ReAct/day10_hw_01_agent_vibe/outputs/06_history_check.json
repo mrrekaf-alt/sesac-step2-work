@@ -1,0 +1,142 @@
+{
+  "model": "solar-mini-4-5",
+  "today": "2026-12-16",
+  "without_history": [
+    {
+      "type": "HumanMessage",
+      "content": "그 영상 보기를 크리스마스 할 일로 등록해 줘"
+    },
+    {
+      "type": "AIMessage",
+      "content": "",
+      "tool_calls": [
+        {
+          "name": "list_todos",
+          "args": {},
+          "id": "call_d442c54fb93a4642b186eb90",
+          "type": "tool_call"
+        }
+      ]
+    },
+    {
+      "type": "ToolMessage",
+      "content": "등록된 할 일이 없습니다.",
+      "name": "list_todos",
+      "tool_call_id": "call_d442c54fb93a4642b186eb90"
+    },
+    {
+      "type": "AIMessage",
+      "content": "어떤 영상인지 알려주시겠어요? 영상 제목이나 검색어를 주시면 찾아서 크리스마스 할 일로 등록해 드릴게요."
+    }
+  ],
+  "with_history": [
+    {
+      "type": "HumanMessage",
+      "content": "면접 꿀팁 영상 하나만 찾아 줘"
+    },
+    {
+      "type": "AIMessage",
+      "content": "",
+      "tool_calls": [
+        {
+          "name": "search_youtube",
+          "args": {
+            "max_results": 1,
+            "query": "면접 꿀팁"
+          },
+          "id": "call_799fcbaf820f465b8cce3202",
+          "type": "tool_call"
+        }
+      ]
+    },
+    {
+      "type": "ToolMessage",
+      "content": "[1] 면접 꿀팁\n채널명: 침착맨\n영상 ID: Jm73WJsNjZM\n영상 주소: https://www.youtube.com/watch?v=Jm73WJsNjZM",
+      "name": "search_youtube",
+      "tool_call_id": "call_799fcbaf820f465b8cce3202"
+    },
+    {
+      "type": "AIMessage",
+      "content": "면접 꿀팁 영상 한 편을 찾았습니다.\n\n- 제목: 면접 꿀팁\n- 채널: 침착맨\n- 주소: https://www.youtube.com/watch?v=Jm73WJsNjZM"
+    },
+    {
+      "type": "HumanMessage",
+      "content": "그 영상 보기를 크리스마스 할 일로 등록해 줘"
+    },
+    {
+      "type": "AIMessage",
+      "content": "",
+      "tool_calls": [
+        {
+          "name": "get_special_days",
+          "args": {
+            "kind": "공휴일",
+            "month": 12,
+            "year": 2026
+          },
+          "id": "call_228ca7e2efaf427eb6d0ad2d",
+          "type": "tool_call"
+        }
+      ]
+    },
+    {
+      "type": "ToolMessage",
+      "content": "2026-12-25 기독탄신일 (공휴일)",
+      "name": "get_special_days",
+      "tool_call_id": "call_228ca7e2efaf427eb6d0ad2d"
+    },
+    {
+      "type": "AIMessage",
+      "content": "",
+      "tool_calls": [
+        {
+          "name": "add_todo",
+          "args": {
+            "content": "면접 꿀팁 영상 보기 (https://www.youtube.com/watch?v=Jm73WJsNjZM)",
+            "todo_date": "2026-12-25"
+          },
+          "id": "call_a2a39d63da8040a4a9699ccb",
+          "type": "tool_call"
+        }
+      ]
+    },
+    {
+      "type": "ToolMessage",
+      "content": "2026-12-25에 '면접 꿀팁 영상 보기 (https://www.youtube.com/watch?v=Jm73WJsNjZM)' 할 일을 등록했습니다.",
+      "name": "add_todo",
+      "tool_call_id": "call_a2a39d63da8040a4a9699ccb"
+    },
+    {
+      "type": "AIMessage",
+      "content": "크리스마스(2026-12-25, 기독탄신일) 할 일로 등록했습니다.\n\n- 2026-12-25: 면접 꿀팁 영상 보기 (https://www.youtube.com/watch?v=Jm73WJsNjZM)"
+    },
+    {
+      "type": "HumanMessage",
+      "content": "그날 할 일 보여 줘"
+    },
+    {
+      "type": "AIMessage",
+      "content": "",
+      "tool_calls": [
+        {
+          "name": "list_todos",
+          "args": {
+            "todo_date": "2026-12-25"
+          },
+          "id": "call_0d31d7f996bf48229faa2cc5",
+          "type": "tool_call"
+        }
+      ]
+    },
+    {
+      "type": "ToolMessage",
+      "content": "[1] 2026-12-25 면접 꿀팁 영상 보기 (https://www.youtube.com/watch?v=Jm73WJsNjZM)",
+      "name": "list_todos",
+      "tool_call_id": "call_0d31d7f996bf48229faa2cc5"
+    },
+    {
+      "type": "AIMessage",
+      "content": "2026-12-25 할 일:\n\n- 면접 꿀팁 영상 보기 (https://www.youtube.com/watch?v=Jm73WJsNjZM)"
+    }
+  ]
+}
