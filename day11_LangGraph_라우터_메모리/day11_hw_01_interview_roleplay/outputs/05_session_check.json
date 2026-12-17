@@ -1,0 +1,118 @@
+{
+  "note": "Streamlit에서 진행한 모의 면접 두 건. 작성한 지원자 답변은 실습을 위한 가상 사례다.",
+  "before_restart": [
+    {
+      "thread_id": "c8efcc9b3c2a4e5fbf15fa679dd71455",
+      "created_at": "2026-12-17T17:46:46+09:00",
+      "company": "쿠팡",
+      "job": "물류 데이터 분석가",
+      "interviewer": "인성",
+      "completed_rounds": 2,
+      "scores": [
+        4,
+        4
+      ],
+      "total": 8,
+      "message_count": 8,
+      "message_sha256": "3af20a4dac048afc7a9dbdd5f876b9eed27204b9a6f130421fb9766655686e2d",
+      "has_report": false
+    },
+    {
+      "thread_id": "32de09afa1124d07928f4e722ca7dbd9",
+      "created_at": "2026-12-17T17:46:19+09:00",
+      "company": "네이버",
+      "job": "AI 엔지니어",
+      "interviewer": "기술",
+      "completed_rounds": 2,
+      "scores": [
+        4,
+        5
+      ],
+      "total": 9,
+      "message_count": 8,
+      "message_sha256": "55bff990e0b3d15b5c8b2c23eb3094f95df30f8a651dc3f76f380e7d213b549a",
+      "has_report": false
+    }
+  ],
+  "after_restart": [
+    {
+      "thread_id": "c8efcc9b3c2a4e5fbf15fa679dd71455",
+      "created_at": "2026-12-17T17:46:46+09:00",
+      "company": "쿠팡",
+      "job": "물류 데이터 분석가",
+      "interviewer": "인성",
+      "completed_rounds": 2,
+      "scores": [
+        4,
+        4
+      ],
+      "total": 8,
+      "message_count": 8,
+      "message_sha256": "3af20a4dac048afc7a9dbdd5f876b9eed27204b9a6f130421fb9766655686e2d",
+      "has_report": false
+    },
+    {
+      "thread_id": "32de09afa1124d07928f4e722ca7dbd9",
+      "created_at": "2026-12-17T17:46:19+09:00",
+      "company": "네이버",
+      "job": "AI 엔지니어",
+      "interviewer": "기술",
+      "completed_rounds": 2,
+      "scores": [
+        4,
+        5
+      ],
+      "total": 9,
+      "message_count": 8,
+      "message_sha256": "55bff990e0b3d15b5c8b2c23eb3094f95df30f8a651dc3f76f380e7d213b549a",
+      "has_report": false
+    }
+  ],
+  "restored_identically": true,
+  "final": [
+    {
+      "thread_id": "c8efcc9b3c2a4e5fbf15fa679dd71455",
+      "created_at": "2026-12-17T17:46:46+09:00",
+      "company": "쿠팡",
+      "job": "물류 데이터 분석가",
+      "interviewer": "인성",
+      "completed_rounds": 2,
+      "scores": [
+        4,
+        4
+      ],
+      "total": 8,
+      "message_count": 8,
+      "message_sha256": "3af20a4dac048afc7a9dbdd5f876b9eed27204b9a6f130421fb9766655686e2d",
+      "has_report": false
+    },
+    {
+      "thread_id": "32de09afa1124d07928f4e722ca7dbd9",
+      "created_at": "2026-12-17T17:46:19+09:00",
+      "company": "네이버",
+      "job": "AI 엔지니어",
+      "interviewer": "기술",
+      "completed_rounds": 5,
+      "scores": [
+        4,
+        5,
+        4,
+        4,
+        4
+      ],
+      "total": 21,
+      "message_count": 17,
+      "message_sha256": "cd060d38d320bbdb735dd84605214d9adf8a1b24ce557abb6f337b5f8678400b",
+      "has_report": true
+    }
+  ],
+  "other_session_unchanged": true,
+  "original_conversation_preserved": true,
+  "report_matches_scores": true,
+  "final_report": {
+    "total_score": 21,
+    "strength": "2라운드에서 커넥션 풀 고갈 상황에서 풀 크기만 늘리면 DB 동시 작업이 늘어 장애가 커질 수 있다는 판단으로 쿼리 최적화를 먼저 선택하고, 실행 계획과 느린 쿼리 확인 및 변경 전후 연결 점유 시간·대기 건수 비교라는 검증 방법까지 제시했습니다.",
+    "weakness": "5라운드에서 장애 원인이 아직 확정되지 않은 상황에서 로드밸런서 제외와 단계적 트래픽 우회만 제시하고, 캐시 응답이나 읽기 전용 대체 경로 같은 즉시 적용 가능한 완화책은 언급하지 않았습니다.",
+    "next_practice": "상품 목록 API 지연 장애 상황을 가정해, 원인 미확정 상태에서 트래픽 우회와 함께 캐시 응답 또는 읽기 전용 대체 경로를 어떤 조건에서 먼저 적용할지 5분 안에 정리하고 적용 순서와 판단 기준을 한 장으로 작성해 보세요. 완료 기준은 각 완화책의 적용 조건, 예상 효과, 되돌리는 방법이 모두 포함되어 있는지 스스로 확인하는 것입니다."
+  }
+}
