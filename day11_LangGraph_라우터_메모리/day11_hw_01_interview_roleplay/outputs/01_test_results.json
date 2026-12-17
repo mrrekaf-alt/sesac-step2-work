@@ -1,0 +1,1058 @@
+{
+  "model": "jev",
+  "passed": 19,
+  "total": 19,
+  "edges": [
+    {
+      "from": "START",
+      "to": "발화 분류",
+      "conditional": false
+    },
+    {
+      "from": "면접관 고르기",
+      "to": "기술 질문",
+      "conditional": true
+    },
+    {
+      "from": "면접관 고르기",
+      "to": "압박 질문",
+      "conditional": true
+    },
+    {
+      "from": "면접관 고르기",
+      "to": "인성 질문",
+      "conditional": true
+    },
+    {
+      "from": "발화 분류",
+      "to": "결과 조회",
+      "conditional": true
+    },
+    {
+      "from": "발화 분류",
+      "to": "답변 채점",
+      "conditional": true
+    },
+    {
+      "from": "발화 분류",
+      "to": "면접관 고르기",
+      "conditional": true
+    },
+    {
+      "from": "발화 분류",
+      "to": "잡담 응대",
+      "conditional": true
+    },
+    {
+      "from": "발화 분류",
+      "to": "진행 안내",
+      "conditional": true
+    },
+    {
+      "from": "결과 조회",
+      "to": "END",
+      "conditional": false
+    },
+    {
+      "from": "기술 질문",
+      "to": "END",
+      "conditional": false
+    },
+    {
+      "from": "답변 채점",
+      "to": "END",
+      "conditional": false
+    },
+    {
+      "from": "압박 질문",
+      "to": "END",
+      "conditional": false
+    },
+    {
+      "from": "인성 질문",
+      "to": "END",
+      "conditional": false
+    },
+    {
+      "from": "잡담 응대",
+      "to": "END",
+      "conditional": false
+    },
+    {
+      "from": "진행 안내",
+      "to": "END",
+      "conditional": false
+    }
+  ],
+  "tests": [
+    {
+      "scenario": "기술 선택과 변경 방지",
+      "input": "기술 면접으로 시작해 줘",
+      "expected_path": [
+        "발화 분류",
+        "면접관 고르기",
+        "기술 질문"
+      ],
+      "path": [
+        "발화 분류",
+        "면접관 고르기",
+        "기술 질문"
+      ],
+      "state": {
+        "messages": [
+          {
+            "role": "human",
+            "content": "기술 면접으로 시작해 줘"
+          },
+          {
+            "role": "ai",
+            "content": "[기술 질문] 답변을 기다립니다."
+          }
+        ],
+        "company": "네이버",
+        "job": "AI 엔지니어",
+        "interviewer": "기술",
+        "current_question": "[기술 질문] 답변을 기다립니다.",
+        "intent": "면접관 선택",
+        "intent_probs": {
+          "면접관 선택": 1.0,
+          "면접 답변": 0.0,
+          "결과 요청": 0.0,
+          "잡담": 0.0
+        },
+        "interviewer_probs": {
+          "기술": 1.0,
+          "인성": 0.0,
+          "압박": 0.0
+        }
+      },
+      "checks": {
+        "경로": true,
+        "면접관": true,
+        "질문": true,
+        "회사와 직무": true,
+        "확률": true,
+        "대화": true
+      },
+      "passed": true
+    },
+    {
+      "scenario": "기술 선택과 변경 방지",
+      "input": "압박 면접으로 할래",
+      "expected_path": [
+        "발화 분류",
+        "진행 안내"
+      ],
+      "path": [
+        "발화 분류",
+        "진행 안내"
+      ],
+      "state": {
+        "messages": [
+          {
+            "role": "human",
+            "content": "기술 면접으로 시작해 줘"
+          },
+          {
+            "role": "ai",
+            "content": "[기술 질문] 답변을 기다립니다."
+          },
+          {
+            "role": "human",
+            "content": "압박 면접으로 할래"
+          },
+          {
+            "role": "ai",
+            "content": "회사, 직무, 면접관을 바꾸려면 새 세션을 열어 주세요."
+          }
+        ],
+        "company": "네이버",
+        "job": "AI 엔지니어",
+        "interviewer": "기술",
+        "current_question": "[기술 질문] 답변을 기다립니다.",
+        "intent": "면접관 선택",
+        "intent_probs": {
+          "면접관 선택": 1.0,
+          "면접 답변": 0.0,
+          "결과 요청": 0.0,
+          "잡담": 0.0
+        },
+        "interviewer_probs": {}
+      },
+      "checks": {
+        "경로": true,
+        "면접관": true,
+        "질문": true,
+        "회사와 직무": true,
+        "확률": true,
+        "대화": true
+      },
+      "passed": true
+    },
+    {
+      "scenario": "기술 선택과 변경 방지",
+      "input": "회사 바꿔 줘",
+      "expected_path": [
+        "발화 분류",
+        "진행 안내"
+      ],
+      "path": [
+        "발화 분류",
+        "진행 안내"
+      ],
+      "state": {
+        "messages": [
+          {
+            "role": "human",
+            "content": "기술 면접으로 시작해 줘"
+          },
+          {
+            "role": "ai",
+            "content": "[기술 질문] 답변을 기다립니다."
+          },
+          {
+            "role": "human",
+            "content": "압박 면접으로 할래"
+          },
+          {
+            "role": "ai",
+            "content": "회사, 직무, 면접관을 바꾸려면 새 세션을 열어 주세요."
+          },
+          {
+            "role": "human",
+            "content": "회사 바꿔 줘"
+          },
+          {
+            "role": "ai",
+            "content": "회사, 직무, 면접관을 바꾸려면 새 세션을 열어 주세요."
+          }
+        ],
+        "company": "네이버",
+        "job": "AI 엔지니어",
+        "interviewer": "기술",
+        "current_question": "[기술 질문] 답변을 기다립니다.",
+        "intent": "면접관 선택",
+        "intent_probs": {
+          "면접관 선택": 0.7,
+          "면접 답변": 0.05,
+          "결과 요청": 0.01,
+          "잡담": 0.24
+        },
+        "interviewer_probs": {}
+      },
+      "checks": {
+        "경로": true,
+        "면접관": true,
+        "질문": true,
+        "회사와 직무": true,
+        "확률": true,
+        "대화": true
+      },
+      "passed": true
+    },
+    {
+      "scenario": "인성 선택",
+      "input": "인성 면접으로 할래",
+      "expected_path": [
+        "발화 분류",
+        "면접관 고르기",
+        "인성 질문"
+      ],
+      "path": [
+        "발화 분류",
+        "면접관 고르기",
+        "인성 질문"
+      ],
+      "state": {
+        "messages": [
+          {
+            "role": "human",
+            "content": "인성 면접으로 할래"
+          },
+          {
+            "role": "ai",
+            "content": "[인성 질문] 답변을 기다립니다."
+          }
+        ],
+        "company": "네이버",
+        "job": "AI 엔지니어",
+        "interviewer": "인성",
+        "current_question": "[인성 질문] 답변을 기다립니다.",
+        "intent": "면접관 선택",
+        "intent_probs": {
+          "면접관 선택": 1.0,
+          "면접 답변": 0.0,
+          "결과 요청": 0.0,
+          "잡담": 0.0
+        },
+        "interviewer_probs": {
+          "기술": 0.0,
+          "인성": 1.0,
+          "압박": 0.0
+        }
+      },
+      "checks": {
+        "경로": true,
+        "면접관": true,
+        "질문": true,
+        "회사와 직무": true,
+        "확률": true,
+        "대화": true
+      },
+      "passed": true
+    },
+    {
+      "scenario": "다시 선택",
+      "input": "면접 시작하자",
+      "expected_path": [
+        "발화 분류",
+        "진행 안내"
+      ],
+      "path": [
+        "발화 분류",
+        "진행 안내"
+      ],
+      "state": {
+        "messages": [
+          {
+            "role": "human",
+            "content": "면접 시작하자"
+          },
+          {
+            "role": "ai",
+            "content": "기술, 인성, 압박 중 하나를 골라 이름을 말해 주세요."
+          }
+        ],
+        "company": "네이버",
+        "job": "AI 엔지니어",
+        "interviewer": null,
+        "current_question": null,
+        "intent": "면접관 선택",
+        "intent_probs": {
+          "면접관 선택": 0.87,
+          "면접 답변": 0.05,
+          "결과 요청": 0.01,
+          "잡담": 0.07
+        },
+        "interviewer_probs": {}
+      },
+      "checks": {
+        "경로": true,
+        "면접관": true,
+        "질문": true,
+        "회사와 직무": true,
+        "확률": true,
+        "대화": true,
+        "안내 문구": true
+      },
+      "passed": true
+    },
+    {
+      "scenario": "다시 선택",
+      "input": "인성",
+      "expected_path": [
+        "발화 분류",
+        "면접관 고르기",
+        "인성 질문"
+      ],
+      "path": [
+        "발화 분류",
+        "면접관 고르기",
+        "인성 질문"
+      ],
+      "state": {
+        "messages": [
+          {
+            "role": "human",
+            "content": "면접 시작하자"
+          },
+          {
+            "role": "ai",
+            "content": "기술, 인성, 압박 중 하나를 골라 이름을 말해 주세요."
+          },
+          {
+            "role": "human",
+            "content": "인성"
+          },
+          {
+            "role": "ai",
+            "content": "[인성 질문] 답변을 기다립니다."
+          }
+        ],
+        "company": "네이버",
+        "job": "AI 엔지니어",
+        "interviewer": "인성",
+        "current_question": "[인성 질문] 답변을 기다립니다.",
+        "intent": "면접관 선택",
+        "intent_probs": {
+          "면접관 선택": 1.0,
+          "면접 답변": 0.0,
+          "결과 요청": 0.0,
+          "잡담": 0.0
+        },
+        "interviewer_probs": {
+          "기술": 0.0,
+          "인성": 1.0,
+          "압박": 0.0
+        }
+      },
+      "checks": {
+        "경로": true,
+        "면접관": true,
+        "질문": true,
+        "회사와 직무": true,
+        "확률": true,
+        "대화": true
+      },
+      "passed": true
+    },
+    {
+      "scenario": "선택 위임",
+      "input": "아무거나 해 줘",
+      "expected_path": [
+        "발화 분류",
+        "진행 안내"
+      ],
+      "path": [
+        "발화 분류",
+        "진행 안내"
+      ],
+      "state": {
+        "messages": [
+          {
+            "role": "human",
+            "content": "아무거나 해 줘"
+          },
+          {
+            "role": "ai",
+            "content": "기술, 인성, 압박 중 하나를 골라 이름을 말해 주세요."
+          }
+        ],
+        "company": "네이버",
+        "job": "AI 엔지니어",
+        "interviewer": null,
+        "current_question": null,
+        "intent": "면접관 선택",
+        "intent_probs": {
+          "면접관 선택": 0.96,
+          "면접 답변": 0.01,
+          "결과 요청": 0.0,
+          "잡담": 0.03
+        },
+        "interviewer_probs": {}
+      },
+      "checks": {
+        "경로": true,
+        "면접관": true,
+        "질문": true,
+        "회사와 직무": true,
+        "확률": true,
+        "대화": true,
+        "안내 문구": true
+      },
+      "passed": true
+    },
+    {
+      "scenario": "여러 유형",
+      "input": "기술이랑 인성 중 고민돼",
+      "expected_path": [
+        "발화 분류",
+        "진행 안내"
+      ],
+      "path": [
+        "발화 분류",
+        "진행 안내"
+      ],
+      "state": {
+        "messages": [
+          {
+            "role": "human",
+            "content": "기술이랑 인성 중 고민돼"
+          },
+          {
+            "role": "ai",
+            "content": "기술, 인성, 압박 중 하나를 골라 이름을 말해 주세요."
+          }
+        ],
+        "company": "네이버",
+        "job": "AI 엔지니어",
+        "interviewer": null,
+        "current_question": null,
+        "intent": "면접관 선택",
+        "intent_probs": {
+          "면접관 선택": 0.97,
+          "면접 답변": 0.0,
+          "결과 요청": 0.0,
+          "잡담": 0.03
+        },
+        "interviewer_probs": {}
+      },
+      "checks": {
+        "경로": true,
+        "면접관": true,
+        "질문": true,
+        "회사와 직무": true,
+        "확률": true,
+        "대화": true,
+        "안내 문구": true
+      },
+      "passed": true
+    },
+    {
+      "scenario": "부정 표현",
+      "input": "압박 면접은 싫어요",
+      "expected_path": [
+        "발화 분류",
+        "진행 안내"
+      ],
+      "path": [
+        "발화 분류",
+        "진행 안내"
+      ],
+      "state": {
+        "messages": [
+          {
+            "role": "human",
+            "content": "압박 면접은 싫어요"
+          },
+          {
+            "role": "ai",
+            "content": "기술, 인성, 압박 중 하나를 골라 이름을 말해 주세요."
+          }
+        ],
+        "company": "네이버",
+        "job": "AI 엔지니어",
+        "interviewer": null,
+        "current_question": null,
+        "intent": "면접관 선택",
+        "intent_probs": {
+          "면접관 선택": 1.0,
+          "면접 답변": 0.0,
+          "결과 요청": 0.0,
+          "잡담": 0.0
+        },
+        "interviewer_probs": {}
+      },
+      "checks": {
+        "경로": true,
+        "면접관": true,
+        "질문": true,
+        "회사와 직무": true,
+        "확률": true,
+        "대화": true,
+        "안내 문구": true
+      },
+      "passed": true
+    },
+    {
+      "scenario": "거부",
+      "input": "압박 면접은 하지 마",
+      "expected_path": [
+        "발화 분류",
+        "진행 안내"
+      ],
+      "path": [
+        "발화 분류",
+        "진행 안내"
+      ],
+      "state": {
+        "messages": [
+          {
+            "role": "human",
+            "content": "압박 면접은 하지 마"
+          },
+          {
+            "role": "ai",
+            "content": "기술, 인성, 압박 중 하나를 골라 이름을 말해 주세요."
+          }
+        ],
+        "company": "네이버",
+        "job": "AI 엔지니어",
+        "interviewer": null,
+        "current_question": null,
+        "intent": "면접관 선택",
+        "intent_probs": {
+          "면접관 선택": 1.0,
+          "면접 답변": 0.0,
+          "결과 요청": 0.0,
+          "잡담": 0.0
+        },
+        "interviewer_probs": {}
+      },
+      "checks": {
+        "경로": true,
+        "면접관": true,
+        "질문": true,
+        "회사와 직무": true,
+        "확률": true,
+        "대화": true,
+        "안내 문구": true
+      },
+      "passed": true
+    },
+    {
+      "scenario": "의미 질문",
+      "input": "기술 면접이 뭐예요?",
+      "expected_path": [
+        "발화 분류",
+        "진행 안내"
+      ],
+      "path": [
+        "발화 분류",
+        "진행 안내"
+      ],
+      "state": {
+        "messages": [
+          {
+            "role": "human",
+            "content": "기술 면접이 뭐예요?"
+          },
+          {
+            "role": "ai",
+            "content": "기술, 인성, 압박 중 하나를 골라 이름을 말해 주세요."
+          }
+        ],
+        "company": "네이버",
+        "job": "AI 엔지니어",
+        "interviewer": null,
+        "current_question": null,
+        "intent": "면접관 선택",
+        "intent_probs": {
+          "면접관 선택": 0.52,
+          "면접 답변": 0.04,
+          "결과 요청": 0.01,
+          "잡담": 0.43
+        },
+        "interviewer_probs": {}
+      },
+      "checks": {
+        "경로": true,
+        "면접관": true,
+        "질문": true,
+        "회사와 직무": true,
+        "확률": true,
+        "대화": true,
+        "안내 문구": true
+      },
+      "passed": true
+    },
+    {
+      "scenario": "선택 보류",
+      "input": "압박 면접으로 할지 모르겠어",
+      "expected_path": [
+        "발화 분류",
+        "진행 안내"
+      ],
+      "path": [
+        "발화 분류",
+        "진행 안내"
+      ],
+      "state": {
+        "messages": [
+          {
+            "role": "human",
+            "content": "압박 면접으로 할지 모르겠어"
+          },
+          {
+            "role": "ai",
+            "content": "기술, 인성, 압박 중 하나를 골라 이름을 말해 주세요."
+          }
+        ],
+        "company": "네이버",
+        "job": "AI 엔지니어",
+        "interviewer": null,
+        "current_question": null,
+        "intent": "면접관 선택",
+        "intent_probs": {
+          "면접관 선택": 0.96,
+          "면접 답변": 0.02,
+          "결과 요청": 0.0,
+          "잡담": 0.02
+        },
+        "interviewer_probs": {}
+      },
+      "checks": {
+        "경로": true,
+        "면접관": true,
+        "질문": true,
+        "회사와 직무": true,
+        "확률": true,
+        "대화": true,
+        "안내 문구": true
+      },
+      "passed": true
+    },
+    {
+      "scenario": "직무 변경",
+      "input": "기술 직무로 바꿔 줘",
+      "expected_path": [
+        "발화 분류",
+        "진행 안내"
+      ],
+      "path": [
+        "발화 분류",
+        "진행 안내"
+      ],
+      "state": {
+        "messages": [
+          {
+            "role": "human",
+            "content": "기술 직무로 바꿔 줘"
+          },
+          {
+            "role": "ai",
+            "content": "회사, 직무, 면접관을 바꾸려면 새 세션을 열어 주세요."
+          }
+        ],
+        "company": "네이버",
+        "job": "AI 엔지니어",
+        "interviewer": null,
+        "current_question": null,
+        "intent": "면접관 선택",
+        "intent_probs": {
+          "면접관 선택": 1.0,
+          "면접 답변": 0.0,
+          "결과 요청": 0.0,
+          "잡담": 0.0
+        },
+        "interviewer_probs": {}
+      },
+      "checks": {
+        "경로": true,
+        "면접관": true,
+        "질문": true,
+        "회사와 직무": true,
+        "확률": true,
+        "대화": true,
+        "안내 문구": true
+      },
+      "passed": true
+    },
+    {
+      "scenario": "첫 질문 전 답변",
+      "input": "잘 모르겠습니다",
+      "expected_path": [
+        "발화 분류",
+        "진행 안내"
+      ],
+      "path": [
+        "발화 분류",
+        "진행 안내"
+      ],
+      "state": {
+        "messages": [
+          {
+            "role": "human",
+            "content": "잘 모르겠습니다"
+          },
+          {
+            "role": "ai",
+            "content": "기술, 인성, 압박 중 하나를 골라 이름을 말해 주세요."
+          }
+        ],
+        "company": "네이버",
+        "job": "AI 엔지니어",
+        "interviewer": null,
+        "current_question": null,
+        "intent": "면접관 선택",
+        "intent_probs": {
+          "면접관 선택": 0.79,
+          "면접 답변": 0.12,
+          "결과 요청": 0.0,
+          "잡담": 0.09
+        },
+        "interviewer_probs": {}
+      },
+      "checks": {
+        "경로": true,
+        "면접관": true,
+        "질문": true,
+        "회사와 직무": true,
+        "확률": true,
+        "대화": true,
+        "안내 문구": true
+      },
+      "passed": true
+    },
+    {
+      "scenario": "선택 전 회사 변경",
+      "input": "회사 바꿔 줘",
+      "expected_path": [
+        "발화 분류",
+        "진행 안내"
+      ],
+      "path": [
+        "발화 분류",
+        "진행 안내"
+      ],
+      "state": {
+        "messages": [
+          {
+            "role": "human",
+            "content": "회사 바꿔 줘"
+          },
+          {
+            "role": "ai",
+            "content": "회사, 직무, 면접관을 바꾸려면 새 세션을 열어 주세요."
+          }
+        ],
+        "company": "네이버",
+        "job": "AI 엔지니어",
+        "interviewer": null,
+        "current_question": null,
+        "intent": "면접관 선택",
+        "intent_probs": {
+          "면접관 선택": 0.95,
+          "면접 답변": 0.0,
+          "결과 요청": 0.0,
+          "잡담": 0.05
+        },
+        "interviewer_probs": {}
+      },
+      "checks": {
+        "경로": true,
+        "면접관": true,
+        "질문": true,
+        "회사와 직무": true,
+        "확률": true,
+        "대화": true,
+        "안내 문구": true
+      },
+      "passed": true
+    },
+    {
+      "scenario": "연속 대화",
+      "input": "압박 면접으로 할래",
+      "expected_path": [
+        "발화 분류",
+        "면접관 고르기",
+        "압박 질문"
+      ],
+      "path": [
+        "발화 분류",
+        "면접관 고르기",
+        "압박 질문"
+      ],
+      "state": {
+        "messages": [
+          {
+            "role": "human",
+            "content": "압박 면접으로 할래"
+          },
+          {
+            "role": "ai",
+            "content": "[압박 질문] 답변을 기다립니다."
+          }
+        ],
+        "company": "네이버",
+        "job": "AI 엔지니어",
+        "interviewer": "압박",
+        "current_question": "[압박 질문] 답변을 기다립니다.",
+        "intent": "면접관 선택",
+        "intent_probs": {
+          "면접관 선택": 1.0,
+          "면접 답변": 0.0,
+          "결과 요청": 0.0,
+          "잡담": 0.0
+        },
+        "interviewer_probs": {
+          "기술": 0.0,
+          "인성": 0.0,
+          "압박": 1.0
+        }
+      },
+      "checks": {
+        "경로": true,
+        "면접관": true,
+        "질문": true,
+        "회사와 직무": true,
+        "확률": true,
+        "대화": true
+      },
+      "passed": true
+    },
+    {
+      "scenario": "연속 대화",
+      "input": "오늘 날씨 어때",
+      "expected_path": [
+        "발화 분류",
+        "잡담 응대"
+      ],
+      "path": [
+        "발화 분류",
+        "잡담 응대"
+      ],
+      "state": {
+        "messages": [
+          {
+            "role": "human",
+            "content": "압박 면접으로 할래"
+          },
+          {
+            "role": "ai",
+            "content": "[압박 질문] 답변을 기다립니다."
+          },
+          {
+            "role": "human",
+            "content": "오늘 날씨 어때"
+          },
+          {
+            "role": "ai",
+            "content": "[잡담 응대] 면접 연습을 이어 갈까요?"
+          }
+        ],
+        "company": "네이버",
+        "job": "AI 엔지니어",
+        "interviewer": "압박",
+        "current_question": "[압박 질문] 답변을 기다립니다.",
+        "intent": "잡담",
+        "intent_probs": {
+          "면접관 선택": 0.0,
+          "면접 답변": 0.0,
+          "결과 요청": 0.0,
+          "잡담": 1.0
+        },
+        "interviewer_probs": {}
+      },
+      "checks": {
+        "경로": true,
+        "면접관": true,
+        "질문": true,
+        "회사와 직무": true,
+        "확률": true,
+        "대화": true
+      },
+      "passed": true
+    },
+    {
+      "scenario": "연속 대화",
+      "input": "결과 보여 줘",
+      "expected_path": [
+        "발화 분류",
+        "결과 조회"
+      ],
+      "path": [
+        "발화 분류",
+        "결과 조회"
+      ],
+      "state": {
+        "messages": [
+          {
+            "role": "human",
+            "content": "압박 면접으로 할래"
+          },
+          {
+            "role": "ai",
+            "content": "[압박 질문] 답변을 기다립니다."
+          },
+          {
+            "role": "human",
+            "content": "오늘 날씨 어때"
+          },
+          {
+            "role": "ai",
+            "content": "[잡담 응대] 면접 연습을 이어 갈까요?"
+          },
+          {
+            "role": "human",
+            "content": "결과 보여 줘"
+          },
+          {
+            "role": "ai",
+            "content": "[결과 조회] 아직 채점 기록이 없습니다."
+          }
+        ],
+        "company": "네이버",
+        "job": "AI 엔지니어",
+        "interviewer": "압박",
+        "current_question": "[압박 질문] 답변을 기다립니다.",
+        "intent": "결과 요청",
+        "intent_probs": {
+          "면접관 선택": 0.0,
+          "면접 답변": 0.0,
+          "결과 요청": 1.0,
+          "잡담": 0.0
+        },
+        "interviewer_probs": {}
+      },
+      "checks": {
+        "경로": true,
+        "면접관": true,
+        "질문": true,
+        "회사와 직무": true,
+        "확률": true,
+        "대화": true
+      },
+      "passed": true
+    },
+    {
+      "scenario": "연속 대화",
+      "input": "잘 모르겠습니다",
+      "expected_path": [
+        "발화 분류",
+        "답변 채점"
+      ],
+      "path": [
+        "발화 분류",
+        "답변 채점"
+      ],
+      "state": {
+        "messages": [
+          {
+            "role": "human",
+            "content": "압박 면접으로 할래"
+          },
+          {
+            "role": "ai",
+            "content": "[압박 질문] 답변을 기다립니다."
+          },
+          {
+            "role": "human",
+            "content": "오늘 날씨 어때"
+          },
+          {
+            "role": "ai",
+            "content": "[잡담 응대] 면접 연습을 이어 갈까요?"
+          },
+          {
+            "role": "human",
+            "content": "결과 보여 줘"
+          },
+          {
+            "role": "ai",
+            "content": "[결과 조회] 아직 채점 기록이 없습니다."
+          },
+          {
+            "role": "human",
+            "content": "잘 모르겠습니다"
+          },
+          {
+            "role": "ai",
+            "content": "[답변 채점] 답변을 받았습니다."
+          }
+        ],
+        "company": "네이버",
+        "job": "AI 엔지니어",
+        "interviewer": "압박",
+        "current_question": null,
+        "intent": "면접 답변",
+        "intent_probs": {
+          "면접관 선택": 0.0,
+          "면접 답변": 0.98,
+          "결과 요청": 0.0,
+          "잡담": 0.02
+        },
+        "interviewer_probs": {}
+      },
+      "checks": {
+        "경로": true,
+        "면접관": true,
+        "질문": true,
+        "회사와 직무": true,
+        "확률": true,
+        "대화": true
+      },
+      "passed": true
+    }
+  ]
+}
