@@ -1,0 +1,65 @@
+{
+  "database": "격리된 시험용 checkpoint.db",
+  "tables": [
+    "sessions",
+    "checkpoints",
+    "writes"
+  ],
+  "reopened": [
+    {
+      "thread_id": "61a45f8bc5e14007acb5b7ff68607ba0",
+      "created_at": "2026-12-17T17:43:56+09:00",
+      "company": "쿠팡",
+      "job": "물류 데이터 분석가",
+      "interviewer": "인성",
+      "completed_rounds": 2,
+      "scores": [
+        5,
+        4
+      ]
+    },
+    {
+      "thread_id": "719cbe595369432b8ae9654fb9551c89",
+      "created_at": "2026-12-17T17:43:44+09:00",
+      "company": "네이버",
+      "job": "AI 엔지니어",
+      "interviewer": "기술",
+      "completed_rounds": 2,
+      "scores": [
+        5,
+        5
+      ]
+    }
+  ],
+  "resumed": [
+    {
+      "thread_id": "61a45f8bc5e14007acb5b7ff68607ba0",
+      "created_at": "2026-12-17T17:43:56+09:00",
+      "company": "쿠팡",
+      "job": "물류 데이터 분석가",
+      "interviewer": "인성",
+      "completed_rounds": 2,
+      "scores": [
+        5,
+        4
+      ]
+    },
+    {
+      "thread_id": "719cbe595369432b8ae9654fb9551c89",
+      "created_at": "2026-12-17T17:43:44+09:00",
+      "company": "네이버",
+      "job": "AI 엔지니어",
+      "interviewer": "기술",
+      "completed_rounds": 3,
+      "scores": [
+        5,
+        5,
+        4
+      ]
+    }
+  ],
+  "selected": "719cbe595369432b8ae9654fb9551c89",
+  "same_after_reopen": true,
+  "other_session_unchanged": true,
+  "no_duplicate_messages": true
+}

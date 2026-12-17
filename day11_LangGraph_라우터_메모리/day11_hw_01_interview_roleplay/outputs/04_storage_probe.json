@@ -1,0 +1,31 @@
+{
+  "database": "격리된 시험용 checkpoint.db",
+  "thread_id": "bcec49fcc7744a7f8edb25dac7cd1953",
+  "tables": [
+    "checkpoints",
+    "writes"
+  ],
+  "reopened": {
+    "company": "네이버",
+    "job": "AI 엔지니어",
+    "interviewer": "기술",
+    "current_question": "네이버 검색 서비스에서 특정 시간대에만 일부 사용자에게 검색 결과 페이지가 간헐적으로 500 에러를 반환한다면, 원인을 좁히기 위해 가장 먼저 어떤 로그나 지표를 확인하시겠습니까?",
+    "intent": "면접관 선택",
+    "intent_probs": {
+      "면접관 선택": 1.0,
+      "면접 답변": 0.0,
+      "결과 요청": 0.0,
+      "잡담": 0.0
+    },
+    "interviewer_probs": {
+      "기술": 1.0,
+      "인성": 0.0,
+      "압박": 0.0
+    },
+    "completed_rounds": 0,
+    "scores": [],
+    "round_history": [],
+    "final_report": null
+  },
+  "same": true
+}

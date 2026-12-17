@@ -163,7 +163,7 @@ def small_talk(state: InterviewState):
     return router.small_talk(state)
 
 
-def build_graph(classifier, llm, *, reporter=None):
+def build_graph(classifier, llm, *, reporter=None, checkpointer=None):
     graph = StateGraph(InterviewState)
     questions = json.loads((OUTPUTS / "01_jev_choice.json").read_text(encoding="utf-8"))["questions"]
     if reporter is None:
@@ -192,7 +192,7 @@ def build_graph(classifier, llm, *, reporter=None):
     graph.add_conditional_edges("결과 조회", route_after_result, ["결과 리포트", END])
     for name in [*destinations, "결과 리포트", "잡담 응대", "진행 안내"]:
         graph.add_edge(name, END)
-    return graph.compile()
+    return graph.compile(checkpointer=checkpointer)
 
 
 
