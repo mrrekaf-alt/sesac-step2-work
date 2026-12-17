@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>면접 롤플레잉 | 0단계 그래프 구조 비교</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172842;--sub:#50637a;--line:#d7e0ea;--blue:#234fbd;--paper:#f3f6fa;--teal:#006b5a}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;letter-spacing:-.022em}
+h1,h2,h3,p,figure,dl,dd,fieldset{margin:0}
+main{max-width:1456px;margin:auto;padding:28px 3.3% 44px}
+.top,.bar,.legend,.heading,.choices,.title,.brand{display:flex;align-items:center;flex-wrap:wrap}
+.top,.bar{justify-content:space-between;gap:12px}
+.top{border-bottom:1px solid #cdd8e4;padding-bottom:16px;font-size:14px;font-weight:700}
+.brand{gap:12px}
+.brand b{color:var(--blue);font:700 13px Consolas,monospace;letter-spacing:.09em}
+.brand i{height:14px;border-left:1px solid #b8c5d7}
+nav{display:flex;gap:20px}
+a{color:var(--sub);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px;color:var(--blue)}
+h1{font-size:clamp(27px,3vw,42px);line-height:1.24;letter-spacing:-.052em;margin:26px 0 8px}
+.intro{color:var(--sub);font-size:16px}
+.bar{margin:24px 0 12px;gap:16px}
+fieldset{min-width:0;padding:0;border:0}
+.choices{gap:5px;background:#e3eaf3;padding:5px;border-radius:12px}
+.choices label{cursor:pointer;position:relative;display:inline-flex;align-items:center;justify-content:center;padding:7px 13px;border-radius:8px;color:#425874;font-size:14px;font-weight:700}
+label:hover{background:#f9fbfe}
+.choices label:has(:checked){background:#203956;color:white;box-shadow:0 2px 4px #1123431c}
+label:has(:focus-visible){outline:3px solid #6493f8;outline-offset:2px}
+.sr,.choices input{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.legend{gap:14px;color:var(--sub);font-size:13px}
+.legend span{display:flex;align-items:center;gap:7px}
+.legend span:before{content:"";width:15px;height:11px;border:1.5px solid #698ad6;background:#e7efff;border-radius:3px}
+.legend .gate:before{width:10px;height:10px;transform:rotate(45deg);border-color:#c78e39;background:#fff2cd;border-radius:2px}
+.legend .side:before{background:#edf1f6;border-color:#94a6bd}
+.caption{font-size:14px;color:#405674;margin:0 0 16px;line-height:1.55}
+.caption p{display:none}
+.caption b{color:var(--blue);margin-right:.5em}
+main:has(#all:checked) .default,main:has(#pick:checked) .caption .pick,main:has(#reply:checked) .caption .reply,
+main:has(#last:checked) .caption .last,main:has(#result:checked) .caption .result,
+main:has(#chat:checked) .caption .chat,main:has(#locked:checked) .caption .locked{display:block}
+.plans{display:grid;gap:18px;grid-template-columns:repeat(3,minmax(0,1fr))}
+article{background:white;border:1px solid var(--line);border-radius:17px;overflow:hidden;box-shadow:0 4px 12px #1c375006;display:flex;flex-direction:column}
+article.recommended{border-color:#537cec;box-shadow:0 0 0 1px #537cec,0 5px 20px #3153ac0e}
+.heading{padding:19px 20px 0;justify-content:space-between;gap:6px}
+.title{gap:10px}
+.title strong{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:#eaf0f7;color:#405671;font:bold 19px Arial,sans-serif}
+.recommended strong{background:var(--blue);color:white}
+h2{font-size:21px;letter-spacing:-.045em;line-height:1.4}
+.badge{font-size:12px;font-weight:bold;background:#e7eeff;color:var(--blue);padding:3px 10px;border-radius:20px}
+.summary{margin:10px 20px 14px;min-height:3.1em;font-size:15px;color:var(--sub);line-height:1.55}
+figure{border-block:1px solid #e7edf5;background-color:#fafcff;background-image:radial-gradient(#dce5f0 .8px,transparent 1px);background-size:15px 15px;padding:10px 3px 8px}
+figure svg{width:100%;max-width:485px;height:auto;display:block;margin:auto;overflow:visible}
+.defs{position:absolute;width:0;height:0;overflow:hidden}
+figure svg,text{font-size:15.5px;letter-spacing:-.035em;font-weight:700;text-anchor:middle;fill:#193563}
+.wire{fill:none;stroke:#627998;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round;marker-end:url(#arrow)}
+.branch{stroke-dasharray:4 4}
+.join{marker-end:none}
+.dot{fill:#627998}
+.node{fill:#eaf1ff;stroke:#7799e1;stroke-width:1.3}
+.other{fill:#f0f4f9;stroke:#95a9c3;stroke-width:1.25}
+.decision{fill:#fff3d7;stroke:#ce943c;stroke-width:1.2}
+.test{fill:#7b4b09;font-size:14px}
+.tag{font-size:13px;fill:#475f7d;paint-order:stroke;stroke:#fafcff;stroke-width:5px}
+.end{font:bold 12.5px Consolas,monospace;letter-spacing:.06em;fill:#49617c}
+@media screen{
+ main:has(.choices :checked:not(#all)) .path{opacity:.24}
+ main:has(#pick:checked) .path.pick,main:has(#reply:checked) .path.reply,main:has(#last:checked) .path.last,
+ main:has(#result:checked) .path.result,main:has(#chat:checked) .path.chat,main:has(#locked:checked) .path.locked{opacity:1}
+}
+.notes{padding:17px 20px 20px;display:grid;gap:11px;font-size:14px;color:#344c69;line-height:1.62}
+.notes p{display:grid;grid-template-columns:auto 1fr;gap:10px}
+.plus{color:var(--teal)}.minus{color:#a44426}
+details{border-top:1px solid #e5ebf1;margin:auto 20px 0;font-size:14px;color:var(--sub)}
+summary{cursor:pointer;padding:12px 0;color:var(--blue);font-weight:700}
+details p{margin-bottom:14px}
+.choice{margin:22px 0 32px;display:grid;grid-template-columns:auto 1fr;gap:12px 26px;padding:22px 25px;background:#193452;border-radius:15px;color:#ecf3ff;font-size:15px}
+.choice h2{color:white;font-size:19px}
+.choice b{color:#a7f0da}
+.reference{margin-top:28px;scroll-margin-top:20px}
+.reference h2{margin-bottom:14px;font-size:23px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+dl{padding:5px 21px;background:white;border:1px solid var(--line);border-radius:14px;font-size:15px}
+dl div{display:grid;grid-template-columns:112px 1fr;gap:12px;padding:14px 0}
+dl div+div{border-top:1px solid #e5ebf2}
+dt{font-weight:700}dd{color:#41546f}
+footer{margin:28px 0 0;color:var(--sub);font-size:13px;display:flex;gap:15px;justify-content:space-between}
+@media(max-width:1190px){
+ main{padding-inline:2%}.plans{gap:12px}.heading{padding:16px 13px 0}.summary{margin-inline:13px}
+ .notes{padding:14px}.title{gap:6px}.title strong{width:28px;height:28px}h2{font-size:18px}
+ .choices label{padding-inline:10px}.bar{gap:10px}
+}
+@media(max-width:1010px){
+ main{padding:20px 4%}.plans,.cols,.choice{grid-template-columns:1fr}
+ .summary{min-height:0}.heading{padding:19px 20px 0}.summary{margin-inline:20px}.notes{padding:17px 20px}
+ .plans{gap:22px}.choice{padding:18px}.title{gap:10px}h2{font-size:21px}
+ .choices{gap:3px}.choices label{flex:1 0 auto;min-height:40px;padding-inline:9px}
+}
+@media(max-width:540px){
+ .choices label{font-size:13px;min-height:44px}.intro{font-size:15px}
+ dl div{display:block}dt{margin-bottom:4px}.brand{gap:8px}.top{font-size:13px}
+ .legend{font-size:12px}.summary{font-size:14px}.choice{font-size:14px}
+ .heading{padding-inline:12px}.title{gap:6px}.title h2{font-size:18px}.badge{padding:2px 8px}
+}
+@media print{
+ @page{size:A4 landscape;margin:10mm}
+ body,main{background:white;padding:0;print-color-adjust:exact}
+ nav,fieldset,details,footer,.caption{display:none}
+ h1{font-size:24px;margin:10px 0}.intro{font-size:13px}.bar{margin:8px 0}
+ .plans{grid-template-columns:repeat(3,1fr);gap:12px}
+ .notes,.summary{font-size:12px}.heading{padding-top:10px}
+ figure{padding:0}figure svg{max-height:339px}.notes{padding:10px;gap:6px}
+ .choice{margin:12px 0;padding:12px;font-size:13px}.choice h2{font-size:16px}
+ .reference{break-before:page}.cols{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
+ <defs>
+  <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse">
+   <path d="M0 0 7 3.5 0 7Z" fill="#627998"/>
+  </marker>
+  <g id="end">
+   <rect x="-24" y="-11" width="48" height="22" rx="11" fill="#e5ecf5"/>
+   <text class="end" y="4">END</text>
+  </g>
+  <g id="entry">
+   <rect x="165" y="6" width="70" height="24" rx="12" fill="#203956"/>
+   <text class="end" x="200" y="22" style="fill:white">START</text>
+   <path class="wire" d="M200 30V48"/>
+   <rect class="node" x="136" y="49" width="128" height="36" rx="9"/>
+   <text x="200" y="72">발화 분류</text>
+   <path class="wire" d="M200 85V102"/>
+   <path class="decision" d="M153 103H247L259 118 247 133H153L141 118Z"/>
+   <text class="test" x="200" y="123">유형과 상태</text>
+  </g>
+  <g id="select-route">
+   <path class="wire branch" d="M141 118H64V161"/>
+   <text class="tag" x="64" y="145">첫 선택</text>
+   <rect class="node" x="6" y="162" width="116" height="38" rx="8"/>
+   <text x="64" y="186">면접관 고르기</text>
+   <path class="wire" d="M64 200V238"/>
+  </g>
+  <g id="grade-route">
+   <path class="wire branch" d="M180 133V161"/>
+   <rect class="node" x="131" y="162" width="98" height="38" rx="8"/>
+   <text x="180" y="186">답변 채점</text>
+   <path class="wire" d="M180 200V225"/>
+   <path class="decision" d="M141 226H219L231 241 219 256H141L129 241Z"/>
+   <text class="test" x="180" y="246">채점 횟수</text>
+  </g>
+  <g id="next">
+   <path class="wire branch" d="M129 241H67"/>
+   <text class="tag" x="96" y="231">1~4회</text>
+  </g>
+  <g id="one-question">
+   <circle class="dot" cx="64" cy="241" r="3.6"/>
+   <path class="wire" d="M64 241V302"/>
+   <rect class="node" x="10" y="303" width="108" height="40" rx="8"/>
+   <text x="64" y="328">면접 질문</text>
+   <path class="wire" d="M64 343V390"/>
+   <use href="#end" x="64" y="402"/>
+  </g>
+  <g id="report-node">
+   <rect class="node" x="124" y="303" width="112" height="40" rx="8"/>
+   <text x="180" y="328">결과 리포트</text>
+  </g>
+  <g id="report-route">
+   <path class="wire branch" d="M180 256V302"/>
+   <text class="tag" x="198" y="283">5회</text>
+   <use href="#report-node"/>
+   <path class="wire" d="M180 343V390"/>
+   <use href="#end" x="180" y="402"/>
+  </g>
+  <g id="side-top">
+   <path class="wire branch join" d="M259 118H266V172"/>
+  </g>
+  <g id="lookup">
+   <path class="wire branch" d="M266 172H282"/>
+   <rect class="other" x="283" y="154" width="110" height="36" rx="8"/>
+   <text x="338" y="177">결과 조회</text>
+   <path class="wire" d="M338 190V206"/>
+   <use href="#end" x="338" y="218"/>
+  </g>
+  <g id="small-talk">
+   <path class="wire branch" d="M266 264H282"/>
+   <rect class="other" x="283" y="246" width="110" height="36" rx="8"/>
+   <text x="338" y="269">잡담 응대</text>
+   <path class="wire" d="M338 282V298"/>
+   <use href="#end" x="338" y="310"/>
+  </g>
+  <g id="guide">
+   <path class="wire branch" d="M266 264V356H282"/>
+   <rect class="other" x="283" y="338" width="110" height="36" rx="8"/>
+   <text x="338" y="361">진행 안내</text>
+   <path class="wire" d="M338 374V390"/>
+   <use href="#end" x="338" y="402"/>
+  </g>
+ </defs>
+</svg>
+<main id="top">
+ <header>
+  <div class="top">
+   <div class="brand">
+    <svg width="30" height="26" viewBox="0 0 30 26" aria-hidden="true">
+     <path d="M15 4V12H4V21M15 12H26V21M15 12V21" fill="none" stroke="#2752bf" stroke-width="2"/>
+     <g fill="#2752bf"><circle cx="15" cy="5" r="4.5"/><circle cx="4" cy="21" r="3.7"/><circle cx="15" cy="21" r="3.7"/><circle cx="26" cy="21" r="3.7"/></g>
+    </svg>
+    <b>DAY 11</b><i></i>면접 롤플레잉<i></i>0단계 전체 설계
+   </div>
+   <nav><a href="#why">추천 이유 ↓</a><a href="#roles">노드와 세션 ↓</a></nav>
+  </div>
+  <h1>면접 그래프, 어디서 나눌까?</h1>
+  <p class="intro">세 안 모두 답변을 다섯 번 채점하면 리포트를 만듭니다. 결과 요청과 잡담을 처리하는 곳, 면접관별 질문을 만드는 곳이 다릅니다.</p>
+ </header>
+ <div class="bar">
+  <fieldset>
+   <legend class="sr">세 구조도에서 강조할 경로 선택</legend>
+   <div class="choices">
+    <label><input type="radio" name="route" id="all" checked>전체 경로</label>
+    <label><input type="radio" name="route" id="pick">면접관 선택</label>
+    <label><input type="radio" name="route" id="reply">1~4회 답변</label>
+    <label><input type="radio" name="route" id="last">5회째 답변</label>
+    <label><input type="radio" name="route" id="result">결과 요청</label>
+    <label><input type="radio" name="route" id="chat">잡담</label>
+    <label><input type="radio" name="route" id="locked">면접관 변경 요청</label>
+   </div>
+  </fieldset>
+  <div class="legend"><span>면접 노드</span><span class="gate">조건 분기</span><span class="side">채점 없는 응대</span></div>
+ </div>
+ <div class="caption" aria-live="polite">
+  <p class="default"><b>읽는 법</b> 상황을 고르면 해당 경로가 강조됩니다. 점선에서는 한 갈래만 따라가세요. END는 이번 입력의 처리가 끝나는 지점입니다.</p>
+  <p class="pick"><b>“압박 면접으로 할래.”</b> 새 세션에서 면접관을 정하고 첫 질문을 하나 합니다. 아직 채점한 답변은 없습니다.</p>
+  <p class="reply"><b>“잘 모르겠습니다.”</b> 압박 면접 중 이 말을 답변으로 분류했다고 가정합니다. 한 번 채점하고 피드백과 다음 질문을 함께 보냅니다.</p>
+  <p class="last"><b>다섯 번째 질문에 답하면</b> 마지막 점수를 먼저 기록합니다. 다섯 점수를 더해 리포트를 만들고 면접을 마칩니다. 여섯 번째 질문은 없습니다.</p>
+  <p class="result"><b>“결과 보여 줘.”</b> 진행 중에는 지금까지의 점수를, 종료 후에는 저장한 리포트를 보여 주는 안입니다. 새 점수나 질문은 생기지 않습니다.</p>
+  <p class="chat"><b>“오늘 날씨 어때?”</b> 짧게 응대한 뒤 원래 질문으로 돌아오도록 안내합니다. 답변을 기다리던 질문과 점수는 그대로 둡니다.</p>
+  <p class="locked"><b>“기술 면접으로 바꿔 줘.”</b> 압박 면접이 이미 시작됐다면 새 세션을 안내합니다. 기존 면접관과 점수는 유지합니다.</p>
+ </div>
+ <section class="plans" aria-label="세 가지 StateGraph 구조 제안">
+  <article>
+   <div class="heading"><div class="title"><strong>A</strong><h2>안내를 한곳에</h2></div></div>
+   <p class="summary">결과 요청, 잡담, 진행할 수 없는 요청을 모두 통합 안내 노드에서 처리합니다.</p>
+   <figure>
+    <svg viewBox="0 0 400 450" role="img" aria-labelledby="title-a desc-a">
+     <title id="title-a">A안 · 통합 안내</title>
+     <desc id="desc-a">시작 후 발화를 분류합니다. 첫 선택은 면접관 고르기에서 면접 질문으로 갑니다. 답변은 채점한 뒤 1~4회면 면접 질문, 5회면 결과 리포트로 갑니다. 그 외에는 통합 안내로 갑니다. 질문, 리포트, 안내 뒤에 각각 턴을 끝냅니다.</desc>
+     <use href="#entry"/>
+     <use href="#select-route" class="path pick"/>
+     <use href="#grade-route" class="path reply last"/>
+     <use href="#next" class="path reply"/>
+     <use href="#one-question" class="path pick reply"/>
+     <use href="#report-route" class="path last"/>
+     <g class="path result chat locked">
+      <path class="wire branch" d="M259 118H333V245"/>
+      <text class="tag" x="333" y="163">결과 요청</text>
+      <text class="tag" x="333" y="188">잡담</text>
+      <text class="tag" x="333" y="213">진행 불가</text>
+      <rect class="other" x="273" y="246" width="120" height="36" rx="8"/>
+      <text x="333" y="269">통합 안내</text>
+      <path class="wire" d="M333 282V390"/>
+      <use href="#end" x="333" y="402"/>
+     </g>
+    </svg>
+   </figure>
+   <div class="notes">
+    <p><b class="plus">장점</b><span>노드가 6개로 가장 적습니다. 첫 질문부터 마지막 채점까지 핵심 흐름을 따라가기 쉽습니다.</span></p>
+    <p><b class="minus">단점</b><span>통합 안내 안에서 요청을 다시 구분해야 합니다. 지난 노드만 봐서는 잡담과 결과 조회를 구별하기 어렵습니다.</span></p>
+   </div>
+   <details><summary>통합 안내는 어떻게 동작할까?</summary><p>분류 결과와 면접 진행 상태에 따라 점수를 조회하거나, 잡담에 짧게 답하거나, 새 세션을 안내합니다. 세 경우 모두 채점 없이 턴을 끝냅니다.</p></details>
+  </article>
+  <article class="recommended">
+   <div class="heading"><div class="title"><strong>B</strong><h2>요청별로 응답 분리</h2></div><span class="badge">추천</span></div>
+   <p class="summary">조회·잡담·안내를 분리하고, 세 면접관이 질문 노드 하나를 공유합니다.</p>
+   <figure>
+    <svg viewBox="0 0 400 450" role="img" aria-labelledby="title-b desc-b">
+     <title id="title-b">B안 · 요청별 응답과 공통 질문</title>
+     <desc id="desc-b">시작 후 발화를 분류합니다. 첫 선택은 면접관 고르기에서 공통 면접 질문으로 갑니다. 답변을 채점한 뒤 1~4회면 같은 질문 노드에서 다음 질문을 만들고 5회면 결과 리포트로 갑니다. 결과 조회, 잡담 응대, 진행 안내는 각각 독립적으로 턴을 끝냅니다.</desc>
+     <use href="#entry"/>
+     <use href="#select-route" class="path pick"/>
+     <use href="#grade-route" class="path reply last"/>
+     <use href="#next" class="path reply"/>
+     <use href="#one-question" class="path pick reply"/>
+     <use href="#report-route" class="path last"/>
+     <use href="#side-top" class="path result chat locked"/>
+     <use href="#lookup" class="path result"/>
+     <path class="wire branch join path chat locked" d="M266 172V264"/>
+     <use href="#small-talk" class="path chat"/>
+     <use href="#guide" class="path locked"/>
+    </svg>
+   </figure>
+   <div class="notes">
+    <p><b class="plus">장점</b><span>8개 노드로 각 요청의 처리 경로가 드러납니다. 결과 요청이 채점을 거치지 않았는지 바로 확인할 수 있습니다.</span></p>
+    <p><b class="minus">단점</b><span>A보다 응대 경로가 두 개 늘어납니다. 면접관별 말투와 질문 기준은 공통 질문 노드 안에서 구분해야 합니다.</span></p>
+   </div>
+   <details><summary>결과 조회와 리포트는 어떻게 다를까?</summary><p>결과 조회는 이미 있는 기록을 읽습니다. 결과 리포트는 다섯 번째 채점 직후에만 총점과 종합 피드백을 새로 만듭니다.</p></details>
+  </article>
+  <article>
+   <div class="heading"><div class="title"><strong>C</strong><h2>면접관별 질문 분리</h2></div></div>
+   <p class="summary">B의 응답 경로를 유지하고, 질문 노드를 기술·인성·압박으로 나눕니다.</p>
+   <figure>
+    <svg viewBox="0 0 400 450" role="img" aria-labelledby="title-c desc-c">
+     <title id="title-c">C안 · 요청별 응답과 면접관별 질문</title>
+     <desc id="desc-c">시작 후 발화를 분류합니다. 면접관을 처음 고른 뒤 또는 1~4회 채점 뒤에 저장된 면접관에 맞게 기술, 인성, 압박 질문 중 하나로 갑니다. 5회 채점 뒤에는 결과 리포트로 갑니다. 결과 조회, 잡담 응대, 진행 안내도 각각 별도 경로입니다. 각 응답 뒤 턴을 끝냅니다.</desc>
+     <use href="#entry"/>
+     <use href="#select-route" class="path pick"/>
+     <use href="#grade-route" class="path reply last"/>
+     <use href="#next" class="path reply"/>
+     <g class="path last">
+      <path class="wire branch" d="M180 256V280"/>
+      <text class="tag" x="200" y="273">5회</text>
+      <use href="#report-node" y="-22"/>
+      <path class="wire" d="M180 321V333"/>
+      <use href="#end" x="180" y="345"/>
+     </g>
+     <g class="path pick reply">
+      <circle class="dot" cx="64" cy="241" r="3.6"/>
+      <path class="wire" d="M64 241V308"/>
+      <path class="decision" d="M19 309H109L121 324 109 339H19L7 324Z"/>
+      <text class="test" x="64" y="329">저장된 면접관</text>
+      <path class="wire branch join" d="M64 339V366"/>
+     </g>
+     <g class="path">
+      <path class="wire branch" d="M64 366H43V380"/>
+      <rect class="node" x="4" y="381" width="78" height="33" rx="8"/>
+      <text x="43" y="403" style="font-size:14px">기술 질문</text>
+      <path class="wire" d="M43 414V425"/>
+      <use href="#end" x="43" y="437"/>
+     </g>
+     <path class="wire branch join path pick reply" d="M64 366H126"/>
+     <g class="path">
+      <path class="wire branch" d="M126 366V380"/>
+      <rect class="node" x="87" y="381" width="78" height="33" rx="8"/>
+      <text x="126" y="403" style="font-size:14px">인성 질문</text>
+      <path class="wire" d="M126 414V425"/>
+      <use href="#end" x="126" y="437"/>
+     </g>
+     <g class="path pick reply">
+      <path class="wire branch" d="M126 366H209V380"/>
+      <rect class="node" x="170" y="381" width="78" height="33" rx="8"/>
+      <text x="209" y="403" style="font-size:14px">압박 질문</text>
+      <path class="wire" d="M209 414V425"/>
+      <use href="#end" x="209" y="437"/>
+     </g>
+     <use href="#side-top" class="path result chat locked"/>
+     <use href="#lookup" class="path result"/>
+     <path class="wire branch join path chat locked" d="M266 172V264"/>
+     <use href="#small-talk" class="path chat"/>
+     <use href="#guide" class="path locked"/>
+    </svg>
+   </figure>
+   <div class="notes">
+    <p><b class="plus">장점</b><span>10개 노드 중 질문 노드가 세 개입니다. 압박 면접의 꼬리 질문처럼 한 면접관의 규칙만 따로 바꾸기 쉽습니다.</span></p>
+    <p><b class="minus">단점</b><span>첫 질문과 다음 질문 모두 면접관별 분기가 필요합니다. 질문 중복 방지 같은 공통 규칙도 세 경로에서 확인해야 합니다.</span></p>
+   </div>
+   <details><summary>매번 면접관을 새로 고를까?</summary><p>Jev로 면접관을 정하는 일은 처음 한 번입니다. 이후에는 저장된 면접관만 확인합니다. 예시 경로는 압박 면접으로 표시합니다.</p></details>
+  </article>
+ </section>
+ <aside class="choice" id="why">
+  <h2>추천은 B안입니다</h2>
+  <p>README 1~3단계에서는 입력마다 <b>어떤 노드를 지났는지</b> 확인합니다. B안에서는 “결과 보여 줘”가 결과 조회로, “오늘 날씨 어때?”가 잡담 응대로 갔는지 경로만 보고 구별할 수 있습니다. 질문은 한 곳에서 만들어 세 면접관이 같은 라운드 규칙을 따릅니다.</p>
+ </aside>
+ <section class="reference" id="roles">
+  <h2>한 번의 입력과 다섯 라운드의 관계</h2>
+  <div class="cols">
+   <dl>
+    <div><dt>발화 분류</dt><dd>Jev가 사용자의 말이 면접관 선택, 답변, 결과 요청, 잡담 중 어디에 가까운지 고릅니다. 이 네 가지는 비교용 예시입니다.</dd></div>
+    <div><dt>조건 분기</dt><dd>라우팅 함수가 말의 유형과 현재 상황을 보고 다음 노드를 정합니다. 예를 들어 답변은 질문이 대기 중일 때만 채점으로 보냅니다. START, END, 노란 갈림길은 노드 수에서 뺐습니다.</dd></div>
+    <div><dt>면접관 고르기</dt><dd>처음 선택할 때만 Jev가 기술·인성·압박 중 하나를 정합니다. 이후 회사, 직무, 면접관을 바꾸려면 새 세션을 엽니다.</dd></div>
+    <div><dt>면접 질문</dt><dd>Solar가 회사와 직무, 면접관에 맞게 질문을 하나 만듭니다. 기술은 직무 지식, 인성은 경험과 협업, 압박은 주장과 근거를 묻는 식입니다.</dd></div>
+    <div><dt>답변 채점</dt><dd>질문에 대한 답변만 한 번 채점합니다. Solar가 1~5점, 잘한 점, 고칠 점을 정해진 형식으로 돌려줍니다. 채점이 끝난 뒤 횟수를 확인합니다.</dd></div>
+    <div><dt>결과 리포트</dt><dd>다섯 점수의 합계는 프로그램이 계산합니다. Solar는 해당 회사와 직무를 기준으로 강점, 약점, 다음 연습 과제를 정리합니다.</dd></div>
+   </dl>
+   <dl>
+    <div><dt>새 세션</dt><dd>Streamlit에서 회사와 직무를 입력해 새 면접을 엽니다. 세션마다 고유한 thread_id 하나로 대화와 진행 기록을 묶습니다.</dd></div>
+    <div><dt>다음 입력</dt><dd>한 번 말할 때마다 START에서 시작해 END에서 멈춥니다. 다음 말이 들어오면 같은 세션의 기록을 이어 씁니다. 잡담과 조회는 라운드를 늘리지 않습니다.</dd></div>
+    <div><dt>결과 조회</dt><dd>진행 중에는 누적 점수, 완료 후에는 저장한 리포트를 보여 주는 방식을 제안합니다. A에서는 통합 안내가 이 일을 맡습니다.</dd></div>
+    <div><dt>잡담 응대</dt><dd>짧게 답하고 면접으로 돌아오도록 유도합니다. 기존 질문을 유지합니다. A에서는 통합 안내가 담당합니다.</dd></div>
+    <div><dt>진행 안내</dt><dd>첫 질문 전의 답변, 면접관 변경 요청, 면접 종료 후의 추가 답변은 채점하지 않고 가능한 다음 행동을 알려 줍니다. A에서는 통합 안내로 갑니다.</dd></div>
+    <div><dt>저장과 복원</dt><dd>SqliteSaver가 면접 상태를 checkpoint.db에 저장합니다. 같은 파일의 세션 목록에서 면접을 고르면 해당 thread_id로 대화, 회사, 직무, 면접관, 라운드, 점수를 불러옵니다.</dd></div>
+   </dl>
+  </div>
+ </section>
+ <footer><span>README.md 01·04 기준의 설계 후보입니다. 최종 구조는 0단계에서 선택하고, 발화 유형과 세부 규칙은 이후 단계에서 정합니다.</span><a href="#top">맨 위로 ↑</a></footer>
+</main>
+</body>
+</html>

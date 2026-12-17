@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1420" height="882" viewBox="0 0 1420 882" role="img" aria-labelledby="title desc" lang="ko">
+ <title id="title">면접 롤플레잉 C안 · 면접관별 질문 분리</title>
+ <desc id="desc">입력을 분류하고 첫 선택이면 면접관을 정한다. 첫 선택 직후와 1~4회 채점 후에는 저장된 면접관에 맞는 질문을 하나 한다. 5회 채점 후에는 리포트를 만든다. 결과 조회, 잡담 응대, 진행 안내는 채점 없이 끝난다. END는 입력 한 건의 처리 완료를 뜻한다.</desc>
+ <defs>
+  <style>
+   text{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR",sans-serif;fill:#142e4b;font-size:18px;text-anchor:middle;letter-spacing:-.4px}
+   .label{font-weight:700;font-size:16px;fill:#354f74;stroke:#f7f9fc;stroke-width:11;stroke-linejoin:round;paint-order:stroke}
+   .heading{font-weight:700;font-size:23px}
+   .small{font-size:16px;fill:#445c79}
+   .terminal{fill:white;font:700 17px Consolas,monospace;letter-spacing:1px}
+   .edge,.cond{fill:none;stroke:#617898;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+   .cond{stroke:#3864c7;stroke-dasharray:6 6}
+   .arr{marker-end:url(#endArrow)}
+   .cond.arr{marker-end:url(#blueArrow)}
+   .main rect{stroke:#5985de;stroke-width:1.7;fill:#e6efff}
+   .main .heading{fill:#163f92}
+   .assist rect{stroke:#9eb3c9;stroke-width:1.5;fill:#fff}
+   .report rect{stroke:#289680;stroke-width:1.7;fill:#dcf6ed}
+   .report .heading{fill:#006753}
+  </style>
+  <marker id="endArrow" viewBox="0 0 11 10" markerWidth="11" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+   <path d="M0 0 11 5 0 10Z" fill="#617898"/>
+  </marker>
+  <marker id="blueArrow" viewBox="0 0 11 10" markerWidth="11" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+   <path d="M0 0 11 5 0 10Z" fill="#3864c7"/>
+  </marker>
+ </defs>
+ <rect width="1420" height="882" fill="#f7f9fc"/>
+ <g transform="translate(42,45)">
+  <text style="text-anchor:start;fill:#3056b3;font-weight:bold;font-size:17px" y="0">면접 롤플레잉　/　0단계 최종 설계</text>
+  <text style="text-anchor:start;font-size:32px;font-weight:bold;letter-spacing:-1.3px" y="48">C안 · 면접관별 질문 분리</text>
+ </g>
+ <g transform="translate(1044 57)">
+  <path class="edge arr" d="M0 0H50"/><text x="103" y="6" class="small">일반 이동</text>
+  <path class="cond arr" d="M164 0H214"/><text x="278" y="6" class="small">조건별 이동</text>
+  <text class="small" x="334" y="40" style="text-anchor:end">갈림길에서는 한 경로만 선택합니다.</text>
+ </g>
+ <g data-node="START">
+  <rect x="649" y="37" width="122" height="43" rx="22" fill="#193655"/>
+  <text class="terminal" x="710" y="65">START</text>
+ </g>
+ <path class="edge arr" data-from="START" data-to="발화 분류" d="M710 80V132"/>
+ <text x="774" y="112" class="small">사용자 입력</text>
+ <g class="main" data-node="발화 분류" transform="translate(710 134)">
+  <rect x="-134" width="268" height="84" rx="16"/>
+  <text class="heading" y="35">발화 분류</text>
+  <text class="small" y="63">말의 유형과 진행 상태 확인</text>
+ </g>
+ <path class="cond" d="M710 218V260M160 260H1298"/>
+ <circle cx="710" cy="260" r="5" fill="#3864c7"/>
+ <g data-from="발화 분류">
+  <path class="cond arr" data-to="면접관 고르기" d="M160 260V347"/>
+  <path class="cond arr" data-to="답변 채점" d="M514 260V347"/>
+  <path class="cond arr" data-to="결과 조회" d="M906 260V455"/>
+  <path class="cond arr" data-to="잡담 응대" d="M1102 260V455"/>
+  <path class="cond arr" data-to="진행 안내" d="M1298 260V455"/>
+  <text class="label" x="160" y="310">면접관 첫 선택</text>
+  <text class="label" x="514" y="310">현재 질문에 답변</text>
+  <text class="label" x="906" y="310">점수·결과 요청</text>
+  <text class="label" x="1102" y="310">잡담</text>
+  <text class="label" x="1298" y="310">질문 없는 답변</text>
+  <text class="label" x="1298" y="334">또는 설정 변경</text>
+ </g>
+ <g class="main" data-node="면접관 고르기" transform="translate(160 349)">
+  <rect x="-123" width="246" height="88" rx="16"/>
+  <text class="heading" y="37">면접관 고르기</text>
+  <text class="small" y="66">세션에서 한 번만 선택</text>
+ </g>
+ <g class="main" data-node="답변 채점" transform="translate(514 349)">
+  <rect x="-139" width="278" height="88" rx="16"/>
+  <text class="heading" y="37">답변 채점</text>
+  <text class="small" y="66">1~5점 · 잘한 점 · 고칠 점</text>
+ </g>
+ <g class="assist" data-node="결과 조회" transform="translate(906 457)">
+  <rect x="-89" width="178" height="94" rx="16"/>
+  <text class="heading" y="39">결과 조회</text>
+  <text class="small" y="69">점수·리포트 확인</text>
+ </g>
+ <g class="assist" data-node="잡담 응대" transform="translate(1102 457)">
+  <rect x="-89" width="178" height="94" rx="16"/>
+  <text class="heading" y="39">잡담 응대</text>
+  <text class="small" y="69">원래 질문 유지</text>
+ </g>
+ <g class="assist" data-node="진행 안내" transform="translate(1298 457)">
+  <rect x="-89" width="178" height="94" rx="16"/>
+  <text class="heading" y="39">진행 안내</text>
+  <text class="small" y="69">다음 행동 안내</text>
+ </g>
+ <path class="cond arr" d="M160 437V503H311"/>
+ <path class="cond arr" d="M514 437V503H325"/>
+ <circle cx="514" cy="503" r="4.5" fill="#3864c7"/>
+ <circle cx="318" cy="503" r="4.5" fill="#3864c7"/>
+ <text class="label" x="221" y="489">첫 질문</text>
+ <text class="label" x="418" y="489">1~4회 채점</text>
+ <path class="cond arr" data-from="답변 채점" data-to="결과 리포트" d="M514 503H710V644"/>
+ <text class="label" x="616" y="489">5회 채점</text>
+ <path class="cond" d="M318 503V585M122 585H514"/>
+ <text class="label" x="318" y="552">저장된 면접관에 따라 질문 하나 선택</text>
+ <g data-from="면접관 고르기|답변 채점">
+  <path class="cond arr" data-to="기술 질문" d="M122 585V644"/>
+  <path class="cond arr" data-to="인성 질문" d="M318 585V644"/>
+  <path class="cond arr" data-to="압박 질문" d="M514 585V644"/>
+ </g>
+ <g class="main" data-node="기술 질문" transform="translate(122 646)">
+  <rect x="-89" width="178" height="94" rx="16"/>
+  <text class="heading" y="39">기술 질문</text>
+  <text class="small" y="69">직무 지식·문제 해결</text>
+ </g>
+ <g class="main" data-node="인성 질문" transform="translate(318 646)">
+  <rect x="-89" width="178" height="94" rx="16"/>
+  <text class="heading" y="39">인성 질문</text>
+  <text class="small" y="69">협업·갈등 경험</text>
+ </g>
+ <g class="main" data-node="압박 질문" transform="translate(514 646)">
+  <rect x="-89" width="178" height="94" rx="16"/>
+  <text class="heading" y="39">압박 질문</text>
+  <text class="small" y="69">주장·판단의 근거</text>
+ </g>
+ <g class="report" data-node="결과 리포트" transform="translate(710 646)">
+  <rect x="-89" width="178" height="94" rx="16"/>
+  <text class="heading" y="39">결과 리포트</text>
+  <text class="small" y="69">총점·종합 피드백</text>
+ </g>
+ <g class="edge" data-to="END">
+  <path data-from="기술 질문" d="M122 740V785"/>
+  <path data-from="인성 질문" d="M318 740V785"/>
+  <path data-from="압박 질문" d="M514 740V785"/>
+  <path data-from="결과 리포트" d="M710 740V785"/>
+  <path data-from="결과 조회" d="M906 551V785"/>
+  <path data-from="잡담 응대" d="M1102 551V785"/>
+  <path data-from="진행 안내" d="M1298 551V785"/>
+  <path d="M122 785H1298"/>
+  <path class="arr" d="M710 785V816"/>
+ </g>
+ <circle cx="710" cy="785" r="4.5" fill="#617898"/>
+ <g data-node="END">
+  <rect x="649" y="818" width="122" height="43" rx="22" fill="#193655"/>
+  <text class="terminal" x="710" y="846">END</text>
+ </g>
+ <text class="small" x="790" y="846" style="text-anchor:start">이번 입력 처리 완료</text>
+</svg>
