@@ -1,0 +1,22 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	classify(classify)
+	calendar(calendar)
+	discord(discord)
+	chat(chat)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> classify;
+	classify -. &nbsp;할 일&nbsp; .-> calendar;
+	classify -. &nbsp;일반 대화&nbsp; .-> chat;
+	classify -. &nbsp;디스코드&nbsp; .-> discord;
+	calendar --> __end__;
+	chat --> __end__;
+	discord --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc

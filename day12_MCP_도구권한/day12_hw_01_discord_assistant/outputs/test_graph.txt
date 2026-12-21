@@ -1,0 +1,19 @@
+등록 전 | 등록된 할 일이 없습니다.
+오늘 'RAG 평가 노트 정리' 할 일 추가해 줘 → {'pending': [{'name': 'assistant_add_todo', 'args': {'date': '2026-12-21', 'task': 'RAG 평가 노트 정리'}, 'description': "Tool execution requires approval\n\nTool: assistant_add_todo\nArgs: {'date': '2026-12-21', 'task': 'RAG 평가 노트 정리'}"}]}
+체크포인터 next = ('calendar',)
+승인 전 | 목록 변경 없음
+승인 답변 | {'reply': "'RAG 평가 노트 정리' 할 일을 2026-12-21에 등록했습니다. (번호 1)"}
+승인 후 | 1번 2026-12-21 RAG 평가 노트 정리
+공부 채널에 '다음 스터디는 금요일입니다'라고 보내 줘. → {'pending': [{'name': 'discord_discord_send_message', 'args': {'channel_id': '1584475150475075584', 'content': '다음 스터디는 금요일입니다'}, 'description': "Tool execution requires approval\n\nTool: discord_discord_send_message\nArgs: {'channel_id': '1584475150475075584', 'content': '다음 스터디는 금요일입니다'}"}]}
+체크포인터 next = ('discord',)
+전송 거절 | {'reply': '죄송합니다. 공부 채널 전송이 사용자 거절로 처리되지 않아 전송되지 않았습니다. 다시 시도하지 않았습니다.'}
+삭제 요청 | {'reply': '디스코드 메시지 삭제와 서버 관리는 허용된 도구가 없어 실행할 수 없어요.'}
+공부 채널 | 메시지 ID 및 순서 동일
+알림 전송 | {'reply': '#알림 채널에 오늘 할 일 추천을 보냈습니다.\n\n- 오늘 할 일: RAG 평가 노트 정리 (미완료)\n- 이번 달 공휴일: 12월 25일 기독탄신일'}
+알림 채널 수신 | 오늘(2026-12-21) 할 일 추천
+- RAG 평가 노트 정리 (미완료)
+참고: 이번 달 공휴일은 12월 25일 기독탄신일입니다.
+방금 추가한 할 일 지워 줘 → {'pending': [{'name': 'assistant_delete_todo', 'args': {'todo_id': 1}, 'description': "Tool execution requires approval\n\nTool: assistant_delete_todo\nArgs: {'todo_id': 1}"}]}
+체크포인터 next = ('calendar',)
+이전 할 일 삭제 거절 | {'reply': '할 일 삭제가 사용자 거절로 처리되지 않아 삭제되지 않았습니다. 다시 시도하지 않았습니다.'}
+4단계 테스트 통과

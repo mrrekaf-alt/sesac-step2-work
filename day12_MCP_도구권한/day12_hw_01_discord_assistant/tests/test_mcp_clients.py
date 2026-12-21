@@ -1,41 +1,23 @@
 """과제 폴더에서 uv run python tests/test_mcp_clients.py 로 실행합니다."""
 
 import asyncio
-import json
-import os
 import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from dotenv import dotenv_values
 from fastmcp import ClientGroup
 
 HERE = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(HERE))
+from mcp_clients import load_config, prepare_env
+
 OUTPUT = HERE / "outputs" / "test_mcp_clients.txt"
 LIST_CHANNELS = "discord_discord_list_channels"
 READ_MESSAGES = "discord_discord_read_messages"
 
 
-def load_config(db_path: Path) -> dict:
-    """실행할 때만 서버별 환경변수를 추가하고 설정 파일은 변경하지 않습니다."""
-    config = json.loads((HERE / "mcp.json").read_text(encoding="utf-8"))
-    servers = config["mcpServers"]
-    for server in servers.values():
-        server["cwd"] = str(HERE)
-        server["keep_alive"] = False
-    servers["assistant"]["env"] = {"ASSISTANT_TODO_DB": str(db_path)}
-
-    discord_env = servers["discord"]["env"]
-    if "DISCORD_TOKEN" in discord_env:
-        raise ValueError("mcp.json에서 DISCORD_TOKEN 항목을 제거해 주세요.")
-    token = os.getenv("DISCORD_TOKEN") or dotenv_values(HERE.parents[2] / ".env").get("DISCORD_TOKEN")
-    if not token:
-        raise RuntimeError("저장소 최상위 .env의 DISCORD_TOKEN 설정을 확인해 주세요.")
-    discord_env["DISCORD_TOKEN"] = token
-    return config
-
-
 async def check_clients(db_path: Path, report):
+    prepare_env()
     config = load_config(db_path)
     guild_id = config["mcpServers"]["discord"]["env"]["DISCORD_ALLOWED_GUILDS"]
     async with ClientGroup.from_config(config) as group:
