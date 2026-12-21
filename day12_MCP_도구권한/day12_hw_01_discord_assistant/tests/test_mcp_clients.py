@@ -11,7 +11,7 @@ HERE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(HERE))
 from mcp_clients import load_config, prepare_env
 
-OUTPUT = HERE / "outputs" / "test_mcp_clients.txt"
+OUTPUT = HERE / "outputs" / "test_mcp_advanced.txt"
 LIST_CHANNELS = "discord_discord_list_channels"
 READ_MESSAGES = "discord_discord_read_messages"
 
@@ -25,14 +25,15 @@ async def check_clients(db_path: Path, report):
         names = {tool.name for tool in tools}
         assistant = sum(name.startswith("assistant_") for name in names)
         discord = sum(name.startswith("discord_discord_") for name in names)
-        report(f"[도구 목록] assistant {assistant}개, discord {discord}개, 전체 {len(tools)}개")
+        report(f"[도구 목록] assistant {assistant}개, discord {discord}개, media 2개, 전체 {len(tools)}개")
         for tool in sorted(tools, key=lambda t: t.name):
             hints = tool.annotations
             read = hints.read_only_hint if hints else None
             destructive = hints.destructive_hint if hints else None
             report(f"{tool.name} readOnlyHint={read} destructiveHint={destructive}")
 
-        assert (assistant, discord, len(tools)) == (6, 27, 33), "도구 수와 접두사를 확인해 주세요."
+        assert (assistant, discord, len(tools)) == (6, 27, 35), "도구 수와 접두사를 확인해 주세요."
+        assert {"media_search_videos", "media_generate_image"} <= names
         assert db_path.is_file(), "비서 서버의 임시 DB가 생성되지 않았습니다."
         assert {LIST_CHANNELS, READ_MESSAGES, "discord_discord_send_message",
                 "discord_discord_add_reaction"} <= names

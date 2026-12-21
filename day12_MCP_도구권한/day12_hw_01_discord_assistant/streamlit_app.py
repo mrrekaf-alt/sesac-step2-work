@@ -97,7 +97,8 @@ st.html("""
 .stMainBlockContainer [data-testid="stChatMessage"] {border-radius: 14px}
 </style>
 """)
-st.markdown("**할 일과 일정**　·　**채널 요약**　·　**스터디 알림**")
+st.markdown("**할 일과 일정**　·　**채널 요약**　·　**영상 검색**　·　**이미지 만들기**")
+st.sidebar.write("이미지는 생성 전에 확인합니다. 공부 채널에 올릴 때 전송도 확인합니다.")
 
 if "messages" not in st.session_state:  # 처음 열 때만 빈 대화 기록을 만듭니다
     st.session_state.messages = []  # 대화 기록. role 은 user 또는 assistant 입니다
@@ -110,6 +111,14 @@ for message in st.session_state.messages:  # 화면이 다시 그려질 때 지�
         st.markdown(message["content"])
 
 # TODO 5단계: 그래프가 승인 후 실행 도구 앞에서 멈추면 도구 이름과 인자, 승인과 거절 버튼을 보이고 누른 결정으로 이어 갑니다
+import re
+for entry in reversed(st.session_state.messages):
+    match = re.search(r"outputs/(study-banner(?:-\d+)?\.png)", entry["content"])
+    if entry["role"] == "assistant" and match:
+        path = HERE / "outputs" / match[1]
+        if path.is_file():
+            st.image(str(path))
+        break
 if st.session_state.pending and not busy:
     with st.container(border=True):
         st.subheader("실행 전 확인")

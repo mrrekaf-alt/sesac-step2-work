@@ -1,6 +1,10 @@
 """Jev 분류와 Solar 에이전트, 두 MCP 서버를 연결하는 미니 비서."""
 
 import os
+import base64
+from io import BytesIO
+from PIL import Image
+from langgraph.runtime import Runtime
 import re
 from contextlib import asynccontextmanager
 from datetime import date
@@ -19,15 +23,36 @@ from langgraph.types import Command
 
 from mcp_clients import HERE, load_config, prepare_env
 from routing import classify
+from tool_policy import SEARCH, IMAGE, review
 from tool_policy import CHANGES, LIST_CHANNELS, READ, REACT, SEND, TODOS, allowed_tools, approval
 
 
 class State(TypedDict):
     messages: Annotated[list[AnyMessage], add_messages]
     route: str
+    draft: str
+    banner: str
 
 
-ROUTES = {"할 일": "calendar", "디스코드": "discord", "일반 대화": "chat"}
+ROUTES = {"할 일": "calendar", "디스코드": "discord", "일반 대화": "chat", "자료 조사": "research", "이미지 만들기": "image"}
+
+
+def attachment(filename):
+    if not re.fullmatch(r"study-banner(?:-\d+)?\.png", filename):
+        raise ValueError("생성된 배너만 보낼 수 있습니다.")
+    path = HERE / "outputs" / filename
+    if path.is_symlink():
+        raise ValueError("링크 파일은 첨부할 수 없습니다.")
+    with Image.open(path) as original:
+        image = original.convert("RGB")
+        image.thumbnail((1600, 1200))
+        for quality in (90, 75, 55):
+            data = BytesIO()
+            image.save(data, format="JPEG", quality=quality)
+            encoded = base64.b64encode(data.getvalue()).decode("ascii")
+            if len(encoded) <= 1398100:
+                return {"filename": path.stem + ".jpg", "data": encoded}
+    raise ValueError("첨부 용량 초과")
 
 
 async def text_channels(group, guild_id):
@@ -75,6 +100,10 @@ def build_graph(model, group, tools, channels, saver):
 
     def route(state: State):
         text = state["messages"][-1].content
+        if re.search(r"영상|유튜브", text):
+            return {"route": "자료 조사"}
+        if re.search(r"이미지|배너|그림", text):
+            return {"route": "이미지 만들기"}
         answer = classify(text, state.get("route", ""))
         return {"route": answer.choice}
 
@@ -137,7 +166,58 @@ def build_graph(model, group, tools, channels, saver):
     async def chat(state: State):
         return await agent(state, "일반 대화에 답한다. 할 일이나 채널을 변경했다고 말하지 않는다.")
 
+    async def research(state: State):
+        question = state["messages"][-1].content
+        count = re.search(r"(\d+)\s*(개|편)", question)
+        query = re.split(r"영상|유튜브|찾아", question.removeprefix("유튜브에서 "))[0].strip()
+        if not query:
+            query = re.split(r"\d+\s*개|찾아", question.replace("유튜브", "").replace("영상", ""))[0].strip()
+        result = await group.call_tool(SEARCH, {"query": query, "count": int(count[1]) if count else 3})
+        return {"draft": result.content[0].text}
+
+    async def image(state: State, runtime: Runtime):
+        question = state["messages"][-1].content
+        if state.get("banner") and re.search(r"방금|앞서|만든|이전|첨부", question):
+            return {"draft": "스터디 공지 배너"}
+        args = {"prompt": question, "filename": "study-banner"}
+        if not review(IMAGE, args, alert_id, runtime):
+            return {"draft": "[취소] 이미지 생성을 거절했습니다."}
+        result = await group.call_tool(IMAGE, args, timeout=240)
+        filename = result.content[0].text
+        if filename.startswith("[오류]"):
+            return {"draft": filename}
+        return {"banner": filename, "draft": "스터디 이미지 생성 완료"}
+
+    async def publish(state: State, runtime: Runtime):
+        question = state["messages"][-1].content
+        body = state["draft"]
+        banner = state.get("banner") if state["route"] == "이미지 만들기" else None
+        if body.startswith("["):
+            return {"messages": [AIMessage(body)]}
+        answer = body + (f"\noutputs/{banner}" if banner else "")
+        if not re.search(r"보내|전송|올려|게시|공유해|첨부해", question) or re.search(r"말고|마세요|하지 마|않고", question):
+            return {"messages": [AIMessage(answer)]}
+        matches = [n for n in channels if n + " 채널" in question or "#" + n in question]
+        if len(matches) != 1 or "@" in body:
+            return {"messages": [AIMessage(answer + "\n전송하지 않았습니다. 대상 채널 하나를 지정하고 멘션을 빼 주세요.")]}
+        name = matches[0]
+        args = {"channel_id": channels[name], "content": body}
+        if banner:
+            args["attachments"] = [{"filename": Path(banner).stem + ".jpg"}]
+        if not review(SEND, args, alert_id, runtime):
+            return {"messages": [AIMessage(answer + "\n전송을 거절했습니다.")]}
+        if banner:
+            args["attachments"] = [attachment(banner)]
+        await group.call_tool(SEND, args)
+        return {"messages": [AIMessage(answer + f"\n#{name} 채널로 전송했습니다.")]}
+
     builder = StateGraph(State)
+    builder.add_node("research", research)
+    builder.add_node("image", image)
+    builder.add_node("publish", publish)
+    builder.add_edge("research", "publish")
+    builder.add_edge("image", "publish")
+    builder.add_edge("publish", END)
     builder.add_node("classify", route)
     builder.add_edge(START, "classify")
     for name, node in [("calendar", calendar), ("discord", discord), ("chat", chat)]:

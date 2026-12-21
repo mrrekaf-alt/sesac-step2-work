@@ -1,0 +1,9 @@
+35개 중 12개 허용. 이미지 생성 거절 확인. 전송 승인 후 #공부 수신 확인
+15. RAG 평가와 개선 완벽 가이드 · Codedeck (2026-01-06)
+https://www.youtube.com/watch?v=_FkR3xa56yM
+
+초보자들을 위한 RAG 개념 20분 마스터클래스 (3년 RAG 프로젝트 압축 경험을 곁들인) · 샘 호트만 : AI 엔지니어의 시선 (2026-03-06)
+https://www.youtube.com/watch?v=NbrN-NwKvuc
+
+내 RAG 챗봇은 몇 점일까? 성능 평가 지표 7분 총정리 | RAG 2편 BLEU·ROUGE·BERTScore (무료 코드 제공) · 해피AI | 이진규 (2025-08-02)
+https://www.youtube.com/watch?v=xOYAolaHz1g

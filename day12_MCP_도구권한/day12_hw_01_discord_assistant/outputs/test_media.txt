@@ -1,0 +1,1 @@
+경로 이탈 차단, 거절과 승인 확인, PNG 생성 성공 study-banner.png
