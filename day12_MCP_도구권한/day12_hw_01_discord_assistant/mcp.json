@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "assistant": {
+      "command": "uv",
+      "args": ["run", "python", "assistant_server.py"]
+    },
+    "discord": {
+      "command": "npx.cmd",
+      "args": ["--yes", "--ignore-scripts", "@pasympa/discord-mcp@2.7.1"],
+      "env": {
+        "DISCORD_ALLOWED_GUILDS": "1584474997341167666",
+        "DISCORD_MCP_TOOLSETS": "discovery,messages",
+        "DISCORD_MESSAGE_CONTENT": "true",
+        "DISCORD_GUILD_MEMBERS": "false"
+      }
+    }
+  }
+}

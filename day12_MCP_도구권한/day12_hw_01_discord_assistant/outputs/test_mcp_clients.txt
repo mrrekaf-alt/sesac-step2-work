@@ -1,0 +1,53 @@
+[도구 목록] assistant 6개, discord 27개, 전체 33개
+assistant_add_todo readOnlyHint=False destructiveHint=False
+assistant_days_until readOnlyHint=True destructiveHint=None
+assistant_delete_todo readOnlyHint=False destructiveHint=True
+assistant_find_public_holidays readOnlyHint=True destructiveHint=None
+assistant_list_todos readOnlyHint=True destructiveHint=None
+assistant_update_todo readOnlyHint=False destructiveHint=True
+discord_discord_add_reaction readOnlyHint=False destructiveHint=False
+discord_discord_add_thread_member readOnlyHint=False destructiveHint=False
+discord_discord_bulk_delete_messages readOnlyHint=False destructiveHint=True
+discord_discord_create_thread readOnlyHint=False destructiveHint=False
+discord_discord_crosspost_message readOnlyHint=False destructiveHint=False
+discord_discord_delete_message readOnlyHint=False destructiveHint=True
+discord_discord_edit_embed readOnlyHint=False destructiveHint=True
+discord_discord_edit_message readOnlyHint=False destructiveHint=False
+discord_discord_fetch_pinned_messages readOnlyHint=True destructiveHint=None
+discord_discord_find_channel_by_name readOnlyHint=True destructiveHint=None
+discord_discord_forward_message readOnlyHint=False destructiveHint=False
+discord_discord_get_guild_info readOnlyHint=True destructiveHint=None
+discord_discord_get_message_attachments readOnlyHint=True destructiveHint=None
+discord_discord_get_reactions readOnlyHint=True destructiveHint=None
+discord_discord_list_channel_threads readOnlyHint=True destructiveHint=None
+discord_discord_list_channels readOnlyHint=True destructiveHint=None
+discord_discord_list_guilds readOnlyHint=True destructiveHint=None
+discord_discord_pin_message readOnlyHint=False destructiveHint=False
+discord_discord_read_messages readOnlyHint=True destructiveHint=None
+discord_discord_remove_reactions readOnlyHint=False destructiveHint=True
+discord_discord_remove_thread_member readOnlyHint=False destructiveHint=False
+discord_discord_reply_message readOnlyHint=False destructiveHint=False
+discord_discord_search_guild_messages readOnlyHint=True destructiveHint=None
+discord_discord_search_messages readOnlyHint=True destructiveHint=None
+discord_discord_send_embed readOnlyHint=False destructiveHint=False
+discord_discord_send_message readOnlyHint=False destructiveHint=False
+discord_discord_send_multiple_embeds readOnlyHint=False destructiveHint=False
+
+[텍스트 채널]
+일반 1584474998263775254
+공부 1584475150475075584
+알림 1584475205609459804
+
+[공부 채널 최근 메시지 10개]
+1. 이번 주 스터디는 RAG 평가를 주제로 해 보면 어때요? 검색이 잘됐는지부터 확인해 보고 싶어요.
+2. 좋아요! 검색 결과가 맞아도 답변에 엉뚱한 내용이 들어갈 때가 있더라고요.
+3. 그럼 검색 정확도랑 답변이 근거 문서에 충실한지를 나눠서 볼까요?
+4. 네, 제가 수업 노트에서 평가용 질문 10개를 뽑아 올게요.
+5. 문서에 답이 없는 질문도 2개쯤 넣어 주세요. 모른다고 답하는지도 궁금해요.
+6. 좋은 생각이에요. 총 10개 중 8개는 답이 있는 질문, 2개는 답이 없는 질문으로 할게요.
+7. 저는 같은 질문으로 검색 결과를 3개씩 가져올 때와 5개씩 가져올 때를 비교해 볼게요.
+8. 결과 표에는 질문, 근거 문서, 모델 답변, 틀린 이유를 같이 적어 두면 좋겠어요.
+9. 그럼 목요일 저녁까지 각자 결과를 정리해서 여기 공유하기로 해요.
+10. 금요일 저녁 7시에 음성 채널에서 만나요! 틀린 사례를 하나씩 골라서 같이 살펴봐요.
+
+2단계 테스트 통과. 서버 연결을 종료하고 임시 DB를 정리했습니다.
