@@ -1,0 +1,2 @@
+RAG 평가 영상 3개 찾아서 공부 채널에 올려 줘 → discord_discord_send_message 승인 대기와 거절 확인
+스터디 공지 배너 이미지를 만들어 줘 → media_generate_image 승인 대기와 거절 확인

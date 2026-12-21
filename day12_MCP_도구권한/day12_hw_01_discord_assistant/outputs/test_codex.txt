@@ -1,0 +1,5 @@
+stdio connected, channel lookup OK
+discord_list_channels
+discord_read_messages
+discord_send_message
+discord_send_message approval_mode=prompt (configuration checked)

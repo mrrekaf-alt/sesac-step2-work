@@ -1,0 +1,8 @@
+[mcp_servers.sesac_discord]
+command = "uv"
+args = ["run", "python", "codex_discord.py"]
+startup_timeout_sec = 90
+enabled_tools = ["discord_list_channels", "discord_read_messages", "discord_send_message"]
+
+[mcp_servers.sesac_discord.tools.discord_send_message]
+approval_mode = "prompt"

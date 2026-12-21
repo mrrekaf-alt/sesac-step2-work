@@ -209,19 +209,19 @@ Codex 의 추천이나 계획에 모르는 말, 근거가 없는 선택, 과제 
 
 - [ ] Codex 요청(도구 확인): "11일차 utils/youtube_tools.py 의 search_videos 와 12일차 day12_06_codex_image_mcp/image_server.py 의 generate_image 를 읽고 인자, 돌려주는 값, 쓰는 키를 표로 보여 줘"
 - [ ] Codex 요청(상세 설계): "두 도구를 이 폴더의 MCP 서버로 가져오려고 해. 서버를 어떻게 나눌지, 권한 정책표에 더할 행, 그래프에 더할 유형과 노드를 추천해 줘"
-- [ ] README 의 권한 정책표에 행을 더하고, 상세 설계와 기술적 의사결정을 적기
+- [x] README 의 권한 정책표에 행을 더하고, 상세 설계와 기술적 의사결정을 적기
 - [ ] Codex 요청(구현 계획): "상세 설계대로 서버를 만들어 mcp.json, 권한 정책표 코드, 그래프에 더하는 계획을 보여 줘"
 - [ ] 계획을 읽고 모르는 부분은 되물은 뒤 승인하고 구현
-- [ ] 화면에서 "RAG 평가 영상 3개 찾아서 공부 채널에 올려 줘" 와 "스터디 공지 배너 이미지를 만들어 줘" 를 해 보고, 채널의 글과 `outputs/` 의 이미지를 보기
-- [ ] commit
+- [x] 화면에서 "RAG 평가 영상 3개 찾아서 공부 채널에 올려 줘" 와 "스터디 공지 배너 이미지를 만들어 줘" 를 해 보고, 채널의 글과 `outputs/` 의 이미지를 보기
+- [x] commit
 
 ### 심화 2 예약 알림
 
 **목표:** 정한 시각에 오늘 할 일을 알림 채널로 보내는 스크립트를 만들어 내 컴퓨터의 작업 스케줄러(Windows)나 cron(Mac)에 등록합니다. 사람이 없을 때 도는 스크립트라 모델을 거치지 않습니다.
 
 - [ ] Codex 요청(구현 계획): "오늘 할 일과 이번 달 공휴일을 모델 없이 모아 알림 채널로 보내는 스크립트와, 내 운영체제에서 매일 아침 실행하게 등록하는 방법을 보여 줘"
-- [ ] 한 번 직접 실행해 알림 채널에 글이 오는지 보고 등록하기
-- [ ] commit
+- [x] 한 번 직접 실행해 알림 채널에 글이 오는지 보고 등록하기
+- [x] commit
 
 ### 심화 3 이미지를 채널에 첨부
 
@@ -230,7 +230,7 @@ Codex 의 추천이나 계획에 모르는 말, 근거가 없는 선택, 과제 
 - [ ] Codex 요청(도구 확인): "고른 디스코드 MCP 서버의 보내기 도구가 파일 첨부를 받는지, 받으면 어떤 꼴과 크기 제한인지 문서와 코드로 확인해 줘"
 - [ ] 상세 설계와 기술적 의사결정을 적고, 계획 승인 뒤 구현
 - [ ] 화면에서 이미지를 만들어 채널에 올리고 디스코드에서 보기
-- [ ] commit
+- [x] commit
 
 ### 심화 4 Codex 에 연결
 
@@ -238,8 +238,8 @@ Codex 의 추천이나 계획에 모르는 말, 근거가 없는 선택, 과제 
 
 - [ ] Codex 요청(연결 설계): "이 폴더 mcp.json 의 디스코드 서버를 Codex 에 연결하려고 해. 토큰을 설정 파일에 적지 않는 방법이 있는지 공식 문서로 확인하고, 보내기 도구만 승인 창을 띄우는 설정을 보여 줘"
 - [ ] VS Code 를 다시 열고 `/mcp` 에서 도구 목록을 본 뒤, 메시지 보내기를 한 번 **Allow once**, 한 번 **Deny** 하기
-- [ ] 두 승인 방식이 무엇이 같고 다른지 "심화에서 한 것"에 적기
-- [ ] commit
+- [x] 두 승인 방식이 무엇이 같고 다른지 "심화에서 한 것"에 적기
+- [x] commit
 
 ## 05. 기술적 의사결정
 
@@ -268,13 +268,15 @@ Codex 의 추천이나 계획에 모르는 말, 근거가 없는 선택, 과제 
 
 ### 3단계 권한 정책표
 
-[실제 도구 목록](outputs/test_mcp_clients.txt) 33개 중 **10개를 허용하고 23개를 제외**했다. 표에는 허용 도구 10개와 차단한 쓰기 도구 14개를 적었다. 나머지 조회 도구 9개와 앞으로 추가될 도구도 허용 목록에 넣기 전까지는 사용할 수 없다.
+[기본 단계](outputs/test_mcp_clients.txt)에서는 33개 중 10개를 허용했다. [심화 단계](outputs/test_advanced_policy.txt)에서는 두 도구를 추가해 **35개 중 12개를 허용하고 23개를 제외**했다. 표에 없는 조회 도구 9개와 새로 추가되는 도구도 기본 차단한다.
 
 | 도구 | 종류 | 정책 | 조건 |
 |---|---|---|---|
 | `assistant_list_todos` | 읽기 · 할 일 조회 | 바로 실행 | |
 | `assistant_find_public_holidays` | 읽기 · 공휴일 조회 | 바로 실행 | |
 | `assistant_days_until` | 읽기 · 남은 날 계산 | 바로 실행 | |
+| `media_search_videos` | 읽기 · 영상 검색 | 바로 실행 | 요청당 1~5개 |
+| `media_generate_image` | 쓰기 · 이미지 생성 | 승인 후 실행 | Codex 사용량이 발생하며 채널 전송은 따로 확인한다. |
 | `assistant_add_todo` | 쓰기 · 등록 | 승인 후 실행 | |
 | `assistant_update_todo` | 쓰기 · 수정 | 승인 후 실행 | |
 | `assistant_delete_todo` | 쓰기 · 삭제 | 승인 후 실행 | |
@@ -329,11 +331,53 @@ Codex 의 추천이나 계획에 모르는 말, 근거가 없는 선택, 과제 
 - **최종 결정과 이유**　처리 중에는 중복 입력을 막고, 결정한 뒤 같은 대화에서 결과를 보여 준다. ‘새 대화’는 새 `thread_id`를 발급하고 화면 기록을 비운다. [화면 테스트](outputs/test_streamlit.txt)에서 삭제 거절 후 1번 할 일이 남았고, 새 대화에서는 대화 번호가 바뀌고 대화 기록이 비었다. [알림 수신](outputs/discord_alert.png)과 [공부 채널 요약](outputs/summary.png)도 확인했다.
 
 ### 심화 1 유튜브와 이미지
-- 상세 설계:
-- 에이전트 추천과 근거:
-- 내 의견:
-- 최종 결정과 이유:
+
+- **상세 설계**　[media 서버](media_server.py)를 추가했다. [확장 그래프](outputs/advanced.mmd)에서 영상 요청은 `research`, 배너 요청은 `image`로 보낸다. 두 경로 모두 `publish`에서 전송 요청과 대상 채널을 확인한다.
+- **에이전트 추천과 근거**　검색·생성 결과를 먼저 저장한 뒤 전송을 별도로 확인한다. 전송을 거절해도 같은 이미지를 다시 만들 필요가 없다.
+- **내 의견**　영상은 바로 찾아보고 싶다. 이미지 생성은 계정 사용량이 발생하므로 요청문을 먼저 확인할 수 있어야 한다.
+- **최종 결정과 이유**　생성 전에 한 번, 공부 채널에 게시하기 전에 한 번 더 확인한다. [영상 3개](outputs/test_video.txt)와 [이미지 생성](outputs/test_media.txt)을 검증했다.
+
+| 도구 | 입력 | 결과 | 인증 |
+|---|---|---|---|
+| `media_search_videos` | 검색어 `query`, 개수 `count` 기본 3 | 영상 제목·채널·게시일·링크 | `YOUTUBE_API_KEY` |
+| `media_generate_image` | 설명 `prompt`, 파일명 `filename` | outputs 폴더에 저장한 PNG 이름 | Codex CLI 로그인 |
 
 ### 심화에서 한 것
 
-- 심화 2~4 에서 한 것과 결과:
+#### 2. 매일 오전 9시 알림
+
+[daily_alert.py](daily_alert.py)는 모델 없이 오늘 일정과 이번 달 공휴일을 조회한다. 연습 서버와 알림 채널 ID를 확인한 뒤 전송하고 최근 메시지에서 [수신 내용](outputs/test_daily.txt)을 대조했다. Windows에 `SeSAC-Day12-Discord-0900`을 등록했다. 첫 예정 시각은 2026년 12월 22일 오전 9시다. 컴퓨터가 켜져 있고 해당 계정으로 로그인되어 있어야 한다.
+
+```powershell
+uv run python daily_alert.py          # 미리 보기
+uv run python daily_alert.py --send   # 즉시 한 번 전송
+./register_daily.ps1                  # 처음 등록할 때만 실행
+Get-ScheduledTaskInfo -TaskName SeSAC-Day12-Discord-0900
+Disable-ScheduledTask -TaskName SeSAC-Day12-Discord-0900  # 예약 중지
+```
+
+#### 3. 이미지 첨부
+
+[PaSympa 2.7.1 첨부 코드](https://unpkg.com/@pasympa/discord-mcp@2.7.1/dist/attachments.js)에서 `attachments`는 최대 10개이며 각 항목에 `filename`과 Base64 문자열 `data`가 필요하다. 합계 한도는 1,398,100자다. PNG 원본은 보존하고 게시할 때 JPEG로 변환했다. 봇에 파일 첨부 권한이 필요하다.
+
+“스터디 공지 배너 이미지를 만들어 줘”를 승인하고 “방금 만든 이미지를 공부 채널에 첨부해 줘”로 이어 간다. [실제 첨부 확인](outputs/test_banner.txt)에서 `study-banner.jpg`를 확인했다.
+
+![스터디 공지 배너](outputs/study-banner.png)
+
+#### 4. Codex와 앱의 승인 비교
+
+[공식 MCP 안내](https://developers.openai.com/codex/mcp/)와 [설정 문서](https://developers.openai.com/codex/config-reference/)에 따라 [설정 예시](codex_mcp.toml)에 조회 도구 2개와 전송 도구만 지정했다. `uv run python install_codex.py`로 사용자 설정에 등록한 뒤 `codex mcp get sesac_discord`로 확인한다. [실행 스크립트](codex_discord.py)가 토큰을 프로세스 환경에 전달한다. 설정 파일이나 명령줄에 토큰을 저장하지 않는다.
+
+두 방식 모두 실행 전 취소할 수 있다. 앱은 채널 ID에 따라 알림을 자동 전송하고 다른 채널은 승인 버튼을 띄운다. Codex는 `discord_send_message`에만 `approval_mode = "prompt"`를 지정해 채널과 관계없이 매번 묻도록 설정했다. [연결 테스트](outputs/test_codex.txt)로 서버 도구와 채널 조회를 검증했다. VS Code의 실제 Allow once 및 Deny 클릭은 별도 확인 항목이다.
+
+#### 테스트 재실행
+
+[Streamlit 테스트](outputs/test_advanced_ui.txt)에서는 두 대표 요청의 승인 화면에서 거절을 눌렀다. 실제 생성 및 게시 승인은 별도의 MCP·그래프 테스트에서 각각 한 번씩 실행했다.
+
+```powershell
+uv run python tests/test_tool_policy.py
+uv run python tests/test_media.py     # --generate를 붙이면 한 장 생성
+uv run python tests/test_advanced.py  # --post를 붙이면 공부 채널에 실제 게시
+uv run python tests/test_advanced_ui.py
+uv run python tests/test_codex.py
+```
