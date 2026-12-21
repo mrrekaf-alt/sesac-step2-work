@@ -1,0 +1,27 @@
+33개 중 10개 허용, 23개 제외
+assistant_add_todo
+assistant_days_until
+assistant_delete_todo
+assistant_find_public_holidays
+assistant_list_todos
+assistant_update_todo
+discord_discord_add_reaction
+discord_discord_list_channels
+discord_discord_read_messages
+discord_discord_send_message
+
+승인 규칙 대상
+assistant_add_todo
+assistant_delete_todo
+assistant_update_todo
+discord_discord_send_message
+알림 채널 → 바로 실행
+공부 채널 → 승인 대기
+알림 ID 미설정 → 승인 대기
+채널 인자 누락 → 승인 대기
+할 일 조회 → 바로 실행
+assistant_add_todo → 승인 대기
+assistant_delete_todo → 승인 대기
+assistant_update_todo → 승인 대기
+접두사 누락 실험 | add_todo 규칙은 assistant_add_todo 호출을 멈추지 못함
+삭제·관리·미등록 도구 제외 확인. 실제 도구 호출 없이 검사 완료.
