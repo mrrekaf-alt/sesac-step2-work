@@ -1,0 +1,34 @@
+[도구 목록]
+add_todo readOnlyHint=False
+days_until readOnlyHint=True
+delete_todo readOnlyHint=False
+find_public_holidays readOnlyHint=True
+list_todos readOnlyHint=True
+update_todo readOnlyHint=False
+
+[임시 DB에서 할 일 등록·조회·수정·삭제]
+list_todos {} → 등록된 할 일이 없습니다.
+add_todo {'date': '2027-01-04', 'task': 'RAG 평가 노트 정리'} → 1번 할 일을 2027-01-04에 등록했습니다. RAG 평가 노트 정리
+list_todos {} → 1번 2027-01-04 RAG 평가 노트 정리
+update_todo {'todo_id': 1, 'date': '2027-01-05'} → 1번 할 일을 수정했습니다. 2027-01-05 RAG 평가 노트 정리
+list_todos {'date': '2027-01-04'} → 등록된 할 일이 없습니다.
+list_todos {'date': '2027-01-05'} → 1번 2027-01-05 RAG 평가 노트 정리
+update_todo {'todo_id': 1, 'task': '평가 결과 공유'} → 1번 할 일을 수정했습니다. 2027-01-05 평가 결과 공유
+list_todos {} → 1번 2027-01-05 평가 결과 공유
+add_todo {'date': '2027-02-30', 'task': '날짜 검사'} → 실제로 존재하는 날짜를 YYYY-MM-DD 형식으로 입력해 주세요.
+update_todo {'todo_id': 1, 'date': '2027-02-30'} → 실제로 존재하는 날짜를 YYYY-MM-DD 형식으로 입력해 주세요.
+list_todos {} → 1번 2027-01-05 평가 결과 공유
+delete_todo {'todo_id': 1} → 1번 할 일을 지웠습니다.
+list_todos {} → 등록된 할 일이 없습니다.
+delete_todo {'todo_id': 1} → 1번 할 일이 없습니다.
+update_todo {'todo_id': 1, 'task': '없는 번호'} → 1번 할 일이 없습니다.
+
+[남은 날과 공휴일]
+days_until {'target_date': '2027-02-30'} → 실제로 존재하는 날짜를 YYYY-MM-DD 형식으로 입력해 주세요.
+days_until {'target_date': '2026-12-21'} → 오늘부터 2026-12-21까지 0일 남았습니다.
+days_until {'target_date': '2026-12-28'} → 오늘부터 2026-12-28까지 7일 남았습니다.
+days_until {'target_date': '2026-12-20'} → 2026-12-20 날짜는 이미 지났습니다.
+find_public_holidays {'year': 2026, 'month': 13} → 월은 1 이상 12 이하 정수입니다.
+find_public_holidays {'year': 2026, 'month': 12} → 2026-12-25 기독탄신일
+
+1단계 테스트 통과. 임시 DB를 정리했습니다.
